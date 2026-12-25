@@ -54,3 +54,7 @@ class Formats(unittest.TestCase):
     def test_uuid(self):
         self.assert_format("uuid", ["123e4567-e89b-12d3-a456-426614174000"],
                            ["123e4567e89b12d3a456426614174000","123"])
+
+    def test_hex_color(self):
+        self.assert_format("hex_color", ["#123AbC"],
+                           ["#abc","123456","#gg0000"])
