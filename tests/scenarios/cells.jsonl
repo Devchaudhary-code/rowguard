@@ -18,3 +18,4 @@
 {"name":"accept_positive_sign_on_fixed_amounts","csv":"value\n\"+0.01\"\n","contract":{"columns":{"value":{"type":"decimal"}}}}
 {"name":"accept_upper_numeric_endpoint","csv":"value\n\"10.00\"\n","contract":{"columns":{"value":{"type":"decimal","max":"10"}}}}
 {"name":"accept_negative_lower_endpoint","csv":"value\n\"-2.0\"\n","contract":{"columns":{"value":{"type":"decimal","min":"-2"}}}}
+{"name":"accept_maximum_digit_budget","csv":"value\n\"99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"\n","contract":{"columns":{"value":{"type":"integer"}}}}
