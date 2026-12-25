@@ -13,3 +13,4 @@
 {"name":"block_reordering_when_order_is_enforced","csv":"b,a\n1,2\n","contract":{"columns":{"a":{},"b":{}},"ordered":true},"issues":{"order":1}}
 {"name":"report_all_missing_fields_on_an_unrelated_export","csv":"c\n1\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"missing":2,"unexpected":1}}
 {"name":"apply_types_by_name_after_a_reorder","csv":"b,a\n3,wrong\n","contract":{"columns":{"a":{"type":"integer"},"b":{}}},"issues":{"type":1},"affected":1}
+{"name":"count_a_short_row_once","csv":"a,b\n1\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"width":1},"affected":1}
