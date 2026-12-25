@@ -1,0 +1,7 @@
+{
+  "pass": "token,color\nsky,#336699\n",
+  "review": "token,color\nsky,#39F\n",
+  "issues": {
+    "format": 1
+  }
+}
