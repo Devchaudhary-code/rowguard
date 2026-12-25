@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "columns": {
+    "code": {
+      "required": true,
+      "unique": true
+    },
+    "percent": {
+      "required": true,
+      "type": "decimal",
+      "min": "0",
+      "max": "100"
+    },
+    "expires": {
+      "required": true,
+      "type": "date"
+    }
+  }
+}
