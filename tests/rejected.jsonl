@@ -56,3 +56,4 @@
 {"name":"nonexistent_window_endpoints","rule":{"type":"date","earliest":"2024-01-01","latest":"2024-02-30"}}
 {"name":"inverted_date_windows","rule":{"type":"date","earliest":"2025-01-01","latest":"2024-12-31"}}
 {"name":"date_choices_outside_the_permitted_window","rule":{"type":"date","earliest":"2024-01-01","latest":"2024-12-31","choices":["2025-01-01"]}}
+{"name":"single_field_comparisons","table":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a"]]}}
