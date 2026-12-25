@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "key": [
+    "copy",
+    "checkout"
+  ],
+  "less_equal": [
+    [
+      "checkout",
+      "due"
+    ]
+  ],
+  "columns": {
+    "copy": {
+      "required": true,
+      "format": "sku"
+    },
+    "checkout": {
+      "required": true,
+      "type": "date"
+    },
+    "due": {
+      "required": true,
+      "type": "date"
+    }
+  }
+}

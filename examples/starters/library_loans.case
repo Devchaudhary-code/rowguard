@@ -1,0 +1,7 @@
+{
+  "pass": "copy,checkout,due\nC01,2026-01-02,2026-01-30\n",
+  "review": "copy,checkout,due\nC01,2026-01-02,2025-01-30\n",
+  "issues": {
+    "comparison": 1
+  }
+}
