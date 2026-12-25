@@ -35,3 +35,14 @@ def source(path):
         with regular(path) as stream:
             with io.TextIOWrapper(stream, encoding="utf-8-sig", newline="") as text:
                 yield text
+
+
+def emit(payload, path):
+    raw = payload.encode("utf-8")
+    if path is None:
+        sys.stdout.buffer.write(raw)
+        return
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    fd = os.open(path, flags, 0o600)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(raw)
