@@ -1,4 +1,6 @@
+import io
 import os
+import sys
 import stat
 from contextlib import contextmanager
 
@@ -19,3 +21,17 @@ def regular(path):
 def load_contract(path):
     with regular(path) as stream:
         return decode(stream.read(262145))
+
+
+@contextmanager
+def source(path):
+    if path == "-":
+        text = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig", newline="")
+        try:
+            yield text
+        finally:
+            text.detach()
+    else:
+        with regular(path) as stream:
+            with io.TextIOWrapper(stream, encoding="utf-8-sig", newline="") as text:
+                yield text
