@@ -106,3 +106,13 @@ class CLI(unittest.TestCase):
         run = invoke("lint", "examples/orders.json")
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(run.stdout.splitlines(), [b"VALID | 6 columns"])
+
+    def test_lint_failure(self):
+        with tempfile.TemporaryDirectory() as root:
+            file = Path(root) / "secret.json"
+            file.write_text('{"version":1,"columns":{"private_name":{"typo":1}}}')
+            run = invoke("lint", str(file))
+            self.assertEqual(run.returncode, 2)
+            self.assertFalse(run.stdout)
+            self.assertNotIn(b"secret", run.stderr)
+            self.assertNotIn(b"private_name", run.stderr)
