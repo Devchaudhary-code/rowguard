@@ -1,0 +1,7 @@
+{
+  "pass": "ref,room,arrival,departure\nB1,001,2026-01-01,2026-01-02\n",
+  "review": "ref,room,arrival,departure\nB1,001,2026-01-02,2026-01-01\n",
+  "issues": {
+    "comparison": 1
+  }
+}

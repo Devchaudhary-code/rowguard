@@ -34,3 +34,4 @@ from the project root to exercise the catalog.
 | [quarterly_targets](quarterly_targets.json) | An unknown quarter |
 | [exchange_rates](exchange_rates.json) | Zero or negative reference rate |
 | [subscriptions](subscriptions.json) | Expiry before activation |
+| [room_bookings](room_bookings.json) | Inverted booking dates |
