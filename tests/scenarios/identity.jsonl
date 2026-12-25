@@ -4,3 +4,4 @@
 {"name":"avoid_collisions_between_concatenated_key_parts","csv":"a,b\nab,c\na,bc\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
 {"name":"avoid_collisions_on_pipe_characters","csv":"a,b\nx|y,z\nx,y|z\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
 {"name":"preserve_mixed_case_identifiers","csv":"a,b\nSKU,1\nsku,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
+{"name":"report_missing_key_parts_on_every_affected_row","csv":"a,b\n1,\n1,\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"blank_key":2},"affected":2}
