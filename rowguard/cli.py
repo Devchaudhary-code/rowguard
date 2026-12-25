@@ -28,3 +28,20 @@ def parser():
         command.add_argument("-d", "--delimiter", choices=DELIMITERS, default="comma")
         command.add_argument("-o", "--output", help="new file, defaults to stdout")
     return root
+
+
+def execute(args):
+    with source(args.input) as stream:
+        if args.command == "infer":
+            spec = infer(stream, args.delimiter)
+            payload = json.dumps(spec, indent=2) + "\n"
+            status = 0
+        else:
+            if not 0 <= args.limit <= 1000:
+                raise InputError("Sample limit must be between 0 and 1000.")
+            spec = load_contract(args.contract) if args.contract else None
+            result = scan(stream, spec, args.delimiter, args.limit)
+            payload = FORMATS[args.format](result)
+            status = int(bool(result.counts))
+    emit(payload, args.output)
+    return status
