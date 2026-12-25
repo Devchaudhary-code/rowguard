@@ -16,3 +16,4 @@
 {"name":"reject_unicode_digits_as_monetary_input","csv":"value\n\"１２\"\n","contract":{"columns":{"value":{"type":"decimal"}}},"issues":{"type":1},"affected":1}
 {"name":"retain_exact_precision_above_float_range","csv":"value\n\"9007199254740992.01\"\n","contract":{"columns":{"value":{"type":"decimal","min":"9007199254740992.02"}}},"issues":{"below_min":1},"affected":1}
 {"name":"accept_positive_sign_on_fixed_amounts","csv":"value\n\"+0.01\"\n","contract":{"columns":{"value":{"type":"decimal"}}}}
+{"name":"accept_upper_numeric_endpoint","csv":"value\n\"10.00\"\n","contract":{"columns":{"value":{"type":"decimal","max":"10"}}}}
