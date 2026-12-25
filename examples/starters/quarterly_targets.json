@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "key": [
+    "region",
+    "period"
+  ],
+  "columns": {
+    "region": {
+      "required": true,
+      "format": "country2"
+    },
+    "period": {
+      "required": true,
+      "format": "quarter"
+    },
+    "target": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    }
+  }
+}
