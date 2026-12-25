@@ -12,6 +12,8 @@ class Candidate:
             self.empty += 1
             return
         self.present += 1
+        if len(value) > 1 and value[0] == "0" and value[1].isdigit():
+            self.kinds = ["text"]
         self.kinds = [k for k in self.kinds if valid(k, value)]
 
     def rule(self):
