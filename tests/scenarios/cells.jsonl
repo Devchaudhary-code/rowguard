@@ -28,3 +28,4 @@
 {"name":"reject_time_components_in_plain_dates","csv":"value\n\"2026-12-01T10:00:00Z\"\n","contract":{"columns":{"value":{"type":"date"}}},"issues":{"type":1},"affected":1}
 {"name":"allow_case_insensitive_booleans","csv":"value\n\"FaLsE\"\n","contract":{"columns":{"value":{"type":"boolean"}}}}
 {"name":"refuse_numeric_truth_values","csv":"value\n\"1\"\n","contract":{"columns":{"value":{"type":"boolean"}}},"issues":{"type":1},"affected":1}
+{"name":"allow_tagged_email_addresses","csv":"value\n\"shop+orders@example.org\"\n","contract":{"columns":{"value":{"type":"email"}}}}
