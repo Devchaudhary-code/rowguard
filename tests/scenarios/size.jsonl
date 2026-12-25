@@ -1,2 +1,3 @@
 {"name":"preserve_optional_empty_identifiers","csv":"value\n\"\"\n","contract":{"columns":{"value":{"min_length":4}}}}
 {"name":"reject_a_shortened_identifier","csv":"value\n\"AB\"\n","contract":{"columns":{"value":{"min_length":3}}},"issues":{"too_short":1},"affected":1}
+{"name":"allow_a_fixed_width_code_with_leading_zeros","csv":"value\n\"0012\"\n","contract":{"columns":{"value":{"min_length":4,"max_length":4,"format":"digits"}}}}
