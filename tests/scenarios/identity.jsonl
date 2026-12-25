@@ -1,3 +1,4 @@
 {"name":"allow_multiple_line_items_per_order","csv":"a,b\n01,1\n01,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
 {"name":"report_a_nonadjacent_repeated_pair","csv":"a,b\n01,1\n01,2\n01,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"duplicate_key":1},"affected":1}
 {"name":"keep_zero_padded_keys_distinct","csv":"a,b\n01,2\n1,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
+{"name":"avoid_collisions_between_concatenated_key_parts","csv":"a,b\nab,c\na,bc\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
