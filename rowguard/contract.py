@@ -1,4 +1,5 @@
 from .errors import InputError
+from .numbers import amount
 from .types import KINDS
 
 
@@ -9,13 +10,12 @@ def require(condition):
 
 def column(rule):
     require(isinstance(rule, dict))
-    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length"})
+    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total"})
     require(rule.get("type", "text") in KINDS)
     for key in ("required", "unique"):
         require(isinstance(rule.get(key, False), bool))
-    from .numbers import amount
 
-    for key in ("min", "max"):
+    for key in ("min", "max", "total"):
         if key in rule:
             require(rule.get("type") in ("integer", "decimal"))
             require(isinstance(rule[key], str) and amount(rule[key]) is not None)
