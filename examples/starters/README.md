@@ -12,3 +12,4 @@ from the project root to exercise the catalog.
 | --- | --- |
 | [stock_levels](stock_levels.json) | Negative on-hand inventory |
 | [purchase_lines](purchase_lines.json) | Repeated line number on one order |
+| [reorder_points](reorder_points.json) | Minimum stock above target |
