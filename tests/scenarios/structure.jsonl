@@ -19,3 +19,4 @@
 {"name":"count_logical_rows_for_capacity","csv":"a,b\n\"x\ny\",1\nz,2\n","contract":{"columns":{"a":{},"b":{}},"max_rows":1},"issues":{"too_many":1}}
 {"name":"enforce_an_explicitly_closed_batch","csv":"a,b\n1,2\n","contract":{"columns":{"a":{},"b":{}},"min_rows":0,"max_rows":0},"issues":{"too_many":1}}
 {"name":"flag_embedded_nul_in_a_label","csv":"a\u0000x,b\n1,2\n","issues":{"header":1}}
+{"name":"reject_a_multiline_column_label","csv":"\"a\nb\",c\n1,2\n","issues":{"header":1}}
