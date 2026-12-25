@@ -21,3 +21,12 @@ class Engine(unittest.TestCase):
         self.assertFalse(self.check("a,b\n", min_rows=0).counts)
         self.assertEqual(self.check("a,b\n1,2\n", min_rows=0, max_rows=0).counts,
                          {"too_many": 1})
+
+    def test_key(self):
+        r = self.check("b,a\n1,x\n2,x\n1,x\n1,\n", key=["a", "b"])
+        self.assertEqual(r.counts, {"duplicate_key": 1, "blank_key": 1})
+
+    def test_unique(self):
+        spec = {"columns": {"a": {"unique": True}}}
+        r = scan(io.StringIO("a\n1\n1\n1\n"), spec)
+        self.assertEqual(r.counts, {"duplicate": 2})
