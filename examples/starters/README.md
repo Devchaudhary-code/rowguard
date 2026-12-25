@@ -49,3 +49,4 @@ from the project root to exercise the catalog.
 | [test_results](test_results.json) | Unknown test outcome |
 | [sensor_readings](sensor_readings.json) | Relative humidity out of range |
 | [meter_readings](meter_readings.json) | Decreasing cumulative consumption |
+| [quality_sampling](quality_sampling.json) | Defects exceed inspected units |
