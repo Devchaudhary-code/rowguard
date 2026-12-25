@@ -25,3 +25,4 @@ membership or check digits. Inference never selects a format automatically.
 | quarter | Quarterly reporting periods | 2026-Q3 |
 | time_hm | 24-hour times to minutes | 00:00 |
 | time_hms | 24-hour times to seconds | 12:30:59 |
+| ean13 | Thirteen-digit barcode strings | 4006381333931 |
