@@ -9,3 +9,4 @@
 {"name":"compare_cents_beyond_binary_float_precision","csv":"a,b\n9007199254740993,9007199254740992.99\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]},"issues":{"comparison":1},"affected":1}
 {"name":"keep_negative_amounts_in_order","csv":"a,b\n-2,-3.00\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]},"issues":{"comparison":1},"affected":1}
 {"name":"report_both_failures_in_a_decreasing_chain","csv":"a,b,c\n3,2,1\n","contract":{"columns":{"a":{"type":"decimal"},"b":{"type":"decimal"},"c":{"type":"decimal"}},"less_equal":[["a","b"],["b","c"]]},"issues":{"comparison":2},"affected":1}
+{"name":"ignore_duplicate_header_ambiguity","csv":"a,b,b\n9,4,10\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]},"issues":{"duplicate_header":1}}
