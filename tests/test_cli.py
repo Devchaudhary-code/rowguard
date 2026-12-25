@@ -27,3 +27,12 @@ class CLI(unittest.TestCase):
             run = invoke("check", "-", "-d", delim, data=data)
             self.assertEqual(run.returncode, 0)
             self.assertIn(b"2 columns", run.stdout)
+
+    def test_failures(self):
+        for args in (("check", "secret-location.csv"), ("check", "-", "--limit", "-1"),
+                     ("check", "-", "--limit", "1001"), ("check", "-")):
+            run = invoke(*args, data=b"secret\xff")
+            self.assertEqual(run.returncode, 2)
+            self.assertFalse(run.stdout)
+            self.assertNotIn(b"secret", run.stderr)
+            self.assertNotIn(b"Traceback", run.stderr)
