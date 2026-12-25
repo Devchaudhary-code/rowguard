@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "arrival",
+      "departure"
+    ]
+  ],
+  "columns": {
+    "ref": {
+      "required": true,
+      "unique": true
+    },
+    "room": {
+      "required": true,
+      "format": "digits"
+    },
+    "arrival": {
+      "required": true,
+      "type": "date"
+    },
+    "departure": {
+      "required": true,
+      "type": "date"
+    }
+  }
+}
