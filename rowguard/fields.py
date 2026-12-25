@@ -27,3 +27,5 @@ def problems(value, rule):
         yield "choice"
     if "max_length" in rule and len(value) > rule["max_length"]:
         yield "length"
+    if "min_length" in rule and len(value) < rule["min_length"]:
+        yield "too_short"

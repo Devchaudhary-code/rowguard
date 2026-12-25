@@ -24,6 +24,7 @@ CSV record, including blank physical records outside quoted fields.
 | min / max | Inclusive numeric bounds as strings |
 | total | Exact column sum as a decimal string, for numeric columns only |
 | choices | 1–500 distinct nonblank strings without outer whitespace |
+| min_length | Minimum code points in a nonblank field, 1 to max_length |
 | max_length | 1–131072 Unicode code points |
 
 Blank cells skip type, range, category, length and unique checks. Whitespace

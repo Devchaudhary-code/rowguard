@@ -1,4 +1,5 @@
 ADVICE = {
+    "too_short": "Check the minimum character count for this field.",
     "format": "Check the expected text format in the contract.",
     "total": "Reconcile the column sum against the source control total.",
     "no_header": "Provide a nonempty first row with column names.",
