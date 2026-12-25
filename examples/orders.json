@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "key": ["order_id", "line"],
+  "columns": {
+    "order_id": {"required": true, "max_length": 20},
+    "line": {"type": "integer", "min": "1"},
+    "shipped": {"type": "date"},
+    "amount": {"type": "decimal", "required": true, "min": "0.01"},
+    "currency": {"choices": ["EUR", "USD"], "required": true},
+    "note": {"max_length": 200}
+  }
+}
