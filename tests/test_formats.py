@@ -26,3 +26,7 @@ class Formats(unittest.TestCase):
     def test_postal_ca(self):
         self.assert_format("postal_ca", ["K1A 0B1"],
                            ["K1A0B1","D1A 1A1","k1a 0b1"])
+
+    def test_country2(self):
+        self.assert_format("country2", ["DE","IN"],
+                           ["de","GBR","1A"])

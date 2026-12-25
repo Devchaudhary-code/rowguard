@@ -6,6 +6,7 @@ PATTERNS = {
     "postal_de": r"[0-9]{5}",
     "zip_us": r"[0-9]{5}(?:-[0-9]{4})?",
     "postal_ca": r"[ABCEGHJ-NPRSTVXY][0-9][ABCEGHJ-NPRSTV-Z] [0-9][ABCEGHJ-NPRSTV-Z][0-9]",
+    "country2": r"[A-Z]{2}",
 }
 
 
