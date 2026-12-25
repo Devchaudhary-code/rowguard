@@ -1,0 +1,7 @@
+{
+  "pass": "meter,previous,current\nM1,55.55,56.75\n",
+  "review": "meter,previous,current\nM1,55.55,55.45\n",
+  "issues": {
+    "comparison": 1
+  }
+}

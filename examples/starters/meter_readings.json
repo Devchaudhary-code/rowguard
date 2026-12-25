@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "previous",
+      "current"
+    ]
+  ],
+  "columns": {
+    "meter": {
+      "required": true,
+      "unique": true
+    },
+    "previous": {
+      "required": true,
+      "type": "decimal",
+      "min": "0"
+    },
+    "current": {
+      "required": true,
+      "type": "decimal",
+      "min": "0"
+    }
+  }
+}
