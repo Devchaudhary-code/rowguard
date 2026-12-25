@@ -1,0 +1,7 @@
+{
+  "pass": "item,minimum,target\nX,3,7\n",
+  "review": "item,minimum,target\nX,8,7\n",
+  "issues": {
+    "comparison": 1
+  }
+}

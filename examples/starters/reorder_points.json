@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "minimum",
+      "target"
+    ]
+  ],
+  "columns": {
+    "item": {
+      "required": true,
+      "unique": true
+    },
+    "minimum": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "target": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    }
+  }
+}
