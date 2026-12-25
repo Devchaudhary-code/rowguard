@@ -1,0 +1,7 @@
+{
+  "pass": "code,percent,expires\nSAVE,10,2027-01-01\n",
+  "review": "code,percent,expires\nSAVE,110,2027-01-01\n",
+  "issues": {
+    "above_max": 1
+  }
+}

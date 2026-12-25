@@ -14,3 +14,4 @@ from the project root to exercise the catalog.
 | [purchase_lines](purchase_lines.json) | Repeated line number on one order |
 | [reorder_points](reorder_points.json) | Minimum stock above target |
 | [price_list](price_list.json) | Fractional cents in a two-decimal price |
+| [discounts](discounts.json) | Discount beyond 100 percent |
