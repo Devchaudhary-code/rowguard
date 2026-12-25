@@ -1,0 +1,7 @@
+{
+  "pass": "booking,container,departure\nB1,ABCU1234567,2027-01-02\n",
+  "review": "booking,container,departure\nB1,ABCA1234567,2027-01-02\n",
+  "issues": {
+    "format": 1
+  }
+}

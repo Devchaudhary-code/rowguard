@@ -22,3 +22,4 @@ from the project root to exercise the catalog.
 | [warehouse_receipts](warehouse_receipts.json) | Damaged units exceed the delivery |
 | [supplier_contacts](supplier_contacts.json) | Malformed contact address |
 | [domestic_shipping](domestic_shipping.json) | Lost leading zero on a German postal code |
+| [freight_bookings](freight_bookings.json) | Invalid container category |
