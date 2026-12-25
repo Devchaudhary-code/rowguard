@@ -29,3 +29,17 @@ def column(rule):
     size = rule.get("max_length", 1)
     require(type(size) is int and 1 <= size <= 131072)
     return dict(rule)
+
+
+def compile_contract(spec):
+    require(isinstance(spec, dict))
+    require(spec.keys() <= {"version", "columns", "min_rows", "max_rows", "ordered"})
+    require(type(spec.get("version")) is int and spec["version"] == 1)
+    fields = spec.get("columns")
+    require(isinstance(fields, dict) and 1 <= len(fields) <= 256)
+    require(all(isinstance(k, str) and k.strip() == k and 0 < len(k) <= 256
+                and k.isprintable() for k in fields))
+    require(isinstance(spec.get("ordered", False), bool))
+    low, high = spec.get("min_rows", 1), spec.get("max_rows", 1000000)
+    require(type(low) is int and type(high) is int and 0 <= low <= high <= 1000000)
+    return {**spec, "columns": {k: column(v) for k, v in fields.items()}}
