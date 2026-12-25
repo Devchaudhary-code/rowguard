@@ -1,0 +1,16 @@
+import unittest
+
+from rowguard.formats import matches
+
+
+class Formats(unittest.TestCase):
+    def assert_format(self, name, accepted, rejected):
+        for value in accepted:
+            with self.subTest(value=value):
+                self.assertTrue(matches(name, value))
+        for value in rejected:
+            with self.subTest(value=value):
+                self.assertFalse(matches(name, value))
+
+    def test_digits(self):
+        self.assert_format("digits", ["000", "1"], ["", "１", "-1", "3.4"])
