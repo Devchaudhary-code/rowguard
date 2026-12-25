@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "columns": {
+    "ticket": {
+      "required": true,
+      "format": "ticket",
+      "unique": true
+    },
+    "priority": {
+      "required": true,
+      "choices": [
+        "low",
+        "normal",
+        "high"
+      ]
+    },
+    "opened": {
+      "required": true,
+      "type": "date"
+    }
+  }
+}

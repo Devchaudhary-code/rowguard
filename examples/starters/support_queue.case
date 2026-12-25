@@ -1,0 +1,7 @@
+{
+  "pass": "ticket,priority,opened\nIT-1,high,2026-01-01\n",
+  "review": "ticket,priority,opened\nIT-1,unknown,2026-01-01\n",
+  "issues": {
+    "choice": 1
+  }
+}

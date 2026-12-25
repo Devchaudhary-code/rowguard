@@ -40,3 +40,4 @@ from the project root to exercise the catalog.
 | [course_catalog](course_catalog.json) | A missing course title |
 | [library_loans](library_loans.json) | A due date before checkout |
 | [event_capacity](event_capacity.json) | Oversubscribed event |
+| [support_queue](support_queue.json) | Unsupported priority |
