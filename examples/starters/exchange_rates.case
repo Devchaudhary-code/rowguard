@@ -1,0 +1,7 @@
+{
+  "pass": "date,base,quote,rate\n2026-03-01,EUR,USD,1.10\n",
+  "review": "date,base,quote,rate\n2026-03-01,EUR,USD,0\n",
+  "issues": {
+    "below_min": 1
+  }
+}
