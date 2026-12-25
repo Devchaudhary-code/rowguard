@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "reserved",
+      "capacity"
+    ]
+  ],
+  "columns": {
+    "event": {
+      "required": true,
+      "unique": true
+    },
+    "reserved": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "capacity": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}

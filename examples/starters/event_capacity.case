@@ -1,0 +1,7 @@
+{
+  "pass": "event,reserved,capacity\nE1,39,40\n",
+  "review": "event,reserved,capacity\nE1,41,40\n",
+  "issues": {
+    "comparison": 1
+  }
+}
