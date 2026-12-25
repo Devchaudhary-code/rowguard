@@ -7,6 +7,12 @@ from .safety import formula
 from .types import KINDS, valid
 
 
+COLUMN_KEYS = frozenset({
+    "type", "required", "unique", "min", "max", "choices", "max_length",
+    "total", "format", "min_length", "scale", "earliest", "latest",
+})
+
+
 def require(condition):
     if not condition:
         raise InputError("Invalid contract. Check keys, types and bounds.")
@@ -14,7 +20,7 @@ def require(condition):
 
 def column(rule):
     require(isinstance(rule, dict))
-    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total", "format", "min_length", "scale", "earliest", "latest"})
+    require(rule.keys() <= COLUMN_KEYS)
     require(rule.get("type", "text") in KINDS)
     if "format" in rule:
         require(rule.get("type", "text") == "text")
