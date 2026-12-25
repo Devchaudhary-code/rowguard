@@ -1,0 +1,7 @@
+{
+  "pass": "candidate,assessment,points,maximum\nA1,M1,95,100\n",
+  "review": "candidate,assessment,points,maximum\nA1,M1,105,100\n",
+  "issues": {
+    "comparison": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "key": [
+    "candidate",
+    "assessment"
+  ],
+  "less_equal": [
+    [
+      "points",
+      "maximum"
+    ]
+  ],
+  "columns": {
+    "candidate": {
+      "required": true,
+      "format": "sku"
+    },
+    "assessment": {
+      "required": true,
+      "format": "sku"
+    },
+    "points": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "maximum": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}
