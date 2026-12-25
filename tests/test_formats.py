@@ -50,3 +50,7 @@ class Formats(unittest.TestCase):
     def test_slug(self):
         self.assert_format("slug", ["new-item-2"],
                            ["New","a--b","-a","a_2"])
+
+    def test_uuid(self):
+        self.assert_format("uuid", ["123e4567-e89b-12d3-a456-426614174000"],
+                           ["123e4567e89b12d3a456426614174000","123"])
