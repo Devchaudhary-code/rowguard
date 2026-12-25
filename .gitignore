@@ -13,3 +13,4 @@ build/
 *.egg-info/
 .coverage
 .pytest_cache/
+private-*.json
