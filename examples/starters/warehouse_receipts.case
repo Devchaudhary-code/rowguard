@@ -1,0 +1,7 @@
+{
+  "pass": "receipt,damaged,received\nR1,1,5\n",
+  "review": "receipt,damaged,received\nR1,6,5\n",
+  "issues": {
+    "comparison": 1
+  }
+}
