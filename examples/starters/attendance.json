@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "present",
+      "enrolled"
+    ]
+  ],
+  "columns": {
+    "session": {
+      "required": true,
+      "unique": true
+    },
+    "present": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "enrolled": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    }
+  }
+}
