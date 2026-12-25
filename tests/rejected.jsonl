@@ -23,3 +23,4 @@
 {"name":"boolean_maximum_rows","table":{"max_rows":true}}
 {"name":"a_string_order_switch","table":{"ordered":"yes"}}
 {"name":"an_empty_key_list","table":{"key":[]}}
+{"name":"bare_string_keys","table":{"key":"x"}}
