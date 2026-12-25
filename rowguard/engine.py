@@ -1,0 +1,27 @@
+from .fields import problems
+from .headers import check_header, compare
+from .keys import Keys
+from .results import Result
+from .source import records
+
+
+def scan(stream, spec=None, delimiter="comma", limit=50):
+    result = Result(limit)
+    source = records(stream, delimiter)
+    names = next(source, [])
+    check_header(names, result)
+    fields = spec["columns"] if spec else {}
+    if spec:
+        compare(names, spec, result)
+    rules = [fields.get(name, {}) for name in names]
+    for index, row in enumerate(source, 1):
+        result.rows = index
+        before = sum(result.counts.values())
+        if len(row) != len(names):
+            result.add("width", index)
+        for pos, value in enumerate(row, 1):
+            rule = rules[pos - 1] if pos <= len(rules) else {}
+            for code in problems(value, rule):
+                result.add(code, index, pos)
+        result.bad_rows += sum(result.counts.values()) != before
+    return result
