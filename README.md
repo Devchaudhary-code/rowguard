@@ -24,6 +24,26 @@ The first command passes. The second intentionally exits **1**. Open
 an invalid date, a repeated key and a formula indicator. Choose a new output
 name on subsequent runs. Rowguard refuses to replace files.
 
+## Adapt a starter
+
+Browse [40 starter contracts](examples/starters/README.md) for stock,
+shipping, invoices, operations and other exports. For example, prepare
+`billing.csv` with these columns and a deliberately early due date.
+
+```csv
+invoice,issued,due,gross
+I1,2026-03-01,2026-02-01,8.35
+```
+
+```sh
+python -m rowguard lint examples/starters/invoices.json
+python -m rowguard check billing.csv -c examples/starters/invoices.json
+```
+
+Expect a comparison finding at record 1, column 3. Correct the due date to
+`2026-04-01` and rerun the check. The corrected file should pass. Lint checks
+rule structure only. It cannot verify the contents of an export.
+
 ## Check your own export
 
 ```sh
