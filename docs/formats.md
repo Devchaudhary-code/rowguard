@@ -33,3 +33,4 @@ membership or check digits. Inference never selects a format automatically.
 | language | Lowercase language pairs with an optional region | en-GB |
 | mac | Colon-separated hardware addresses | 02:00:00:aa:bb:cc |
 | revision | Three numeric version components | 1.12.0 |
+| extension | Lowercase file extensions without a dot | csv |
