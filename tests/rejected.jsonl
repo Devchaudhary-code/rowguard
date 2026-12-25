@@ -15,3 +15,4 @@
 {"name":"empty_field_labels","table":{"columns":{"":{}}}}
 {"name":"padded_field_labels","table":{"columns":{" id":{}}}}
 {"name":"control_characters_in_labels","table":{"columns":{"a\nb":{}}}}
+{"name":"overlong_field_labels","table":{"columns":{"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":{}}}}
