@@ -32,3 +32,8 @@ def problems(value, rule):
     if "scale" in rule and amount(value) is not None:
         if len(value.partition(".")[2]) > rule["scale"]:
             yield "scale"
+    if ("earliest" in rule or "latest" in rule) and valid("date", value):
+        if value < rule.get("earliest", value):
+            yield "early"
+        if value > rule.get("latest", value):
+            yield "late"
