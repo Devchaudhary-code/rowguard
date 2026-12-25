@@ -1,0 +1,7 @@
+{
+  "pass": "entry,direction,amount\nL1,debit,2.50\n",
+  "review": "entry,direction,amount\nL1,dr,2.50\n",
+  "issues": {
+    "choice": 1
+  }
+}
