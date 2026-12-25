@@ -20,3 +20,10 @@ class CLI(unittest.TestCase):
             report = json.loads(run.stdout)
             self.assertEqual(report["rows"], 3)
             self.assertEqual(sum(report["counts"].values()), status * 6)
+
+    def test_stdin(self):
+        for delim, sep in (("tab", "\t"), ("pipe", "|"), ("semicolon", ";")):
+            data = f"\ufeffa{sep}b\nx{sep}y\n".encode()
+            run = invoke("check", "-", "-d", delim, data=data)
+            self.assertEqual(run.returncode, 0)
+            self.assertIn(b"2 columns", run.stdout)
