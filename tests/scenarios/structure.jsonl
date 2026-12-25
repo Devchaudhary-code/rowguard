@@ -11,3 +11,4 @@
 {"name":"preserve_the_distinction_between_absent_and_extra_fields","csv":"a,c\n1,2\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"missing":1,"unexpected":1}}
 {"name":"permit_reordering_when_order_is_optional","csv":"b,a\n1,2\n","contract":{"columns":{"a":{},"b":{}}}}
 {"name":"block_reordering_when_order_is_enforced","csv":"b,a\n1,2\n","contract":{"columns":{"a":{},"b":{}},"ordered":true},"issues":{"order":1}}
+{"name":"report_all_missing_fields_on_an_unrelated_export","csv":"c\n1\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"missing":2,"unexpected":1}}
