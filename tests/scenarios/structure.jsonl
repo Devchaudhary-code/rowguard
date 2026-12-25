@@ -16,3 +16,4 @@
 {"name":"count_a_short_row_once","csv":"a,b\n1\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"width":1},"affected":1}
 {"name":"accept_exact_batch_capacity","csv":"a,b\n1,2\n3,4\n","contract":{"columns":{"a":{},"b":{}},"min_rows":2,"max_rows":2}}
 {"name":"report_a_batch_below_target","csv":"a,b\n1,2\n","contract":{"columns":{"a":{},"b":{}},"min_rows":2},"issues":{"too_few":1}}
+{"name":"count_logical_rows_for_capacity","csv":"a,b\n\"x\ny\",1\nz,2\n","contract":{"columns":{"a":{},"b":{}},"max_rows":1},"issues":{"too_many":1}}
