@@ -9,3 +9,4 @@
 {"name":"do_not_evaluate_arithmetic_inside_descriptions","csv":"value\n\"a = 1 + 1\"\n","contract":{"columns":{"value":{}}}}
 {"name":"inspect_beyond_multiple_whitespace_classes","csv":"value\n\" \t@x\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1,"padding":1},"affected":1}
 {"name":"do_not_exempt_signed_nonnumeric_fields","csv":"value\n\"+hello\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
+{"name":"report_trailing_whitespace_separately_from_type","csv":"value\n\"123 \"\n","contract":{"columns":{"value":{"type":"integer"}}},"issues":{"padding":1,"type":1},"affected":1}
