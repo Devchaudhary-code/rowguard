@@ -1,1 +1,2 @@
 {"name":"preserve_optional_empty_identifiers","csv":"value\n\"\"\n","contract":{"columns":{"value":{"min_length":4}}}}
+{"name":"reject_a_shortened_identifier","csv":"value\n\"AB\"\n","contract":{"columns":{"value":{"min_length":3}}},"issues":{"too_short":1},"affected":1}
