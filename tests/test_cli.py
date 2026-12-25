@@ -101,3 +101,8 @@ class CLI(unittest.TestCase):
                                  [(0, 3), (0, 5)])
             else:
                 self.assertIn(b"contract column 5", run.stdout)
+
+    def test_lint(self):
+        run = invoke("lint", "examples/orders.json")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(run.stdout.splitlines(), [b"VALID | 6 columns"])
