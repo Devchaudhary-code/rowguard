@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "defective",
+      "inspected"
+    ]
+  ],
+  "columns": {
+    "lot": {
+      "required": true,
+      "unique": true
+    },
+    "defective": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "inspected": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}

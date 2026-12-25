@@ -1,0 +1,7 @@
+{
+  "pass": "lot,defective,inspected\nA,3,200\n",
+  "review": "lot,defective,inspected\nA,5,4\n",
+  "issues": {
+    "comparison": 1
+  }
+}
