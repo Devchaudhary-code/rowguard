@@ -82,3 +82,7 @@ class Formats(unittest.TestCase):
     def test_upc_a(self):
         self.assert_format("upc_a", ["036000291452"],
                            ["03600029145","0360002914520"])
+
+    def test_gtin14(self):
+        self.assert_format("gtin14", ["00012345678905"],
+                           ["1234567890123","0001234567890x"])
