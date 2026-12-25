@@ -26,3 +26,4 @@ membership or check digits. Inference never selects a format automatically.
 | time_hm | 24-hour times to minutes | 00:00 |
 | time_hms | 24-hour times to seconds | 12:30:59 |
 | ean13 | Thirteen-digit barcode strings | 4006381333931 |
+| upc_a | Twelve-digit product codes | 036000291452 |
