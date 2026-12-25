@@ -4,6 +4,7 @@ import re
 PATTERNS = {
     "digits": r"[0-9]+",
     "postal_de": r"[0-9]{5}",
+    "zip_us": r"[0-9]{5}(?:-[0-9]{4})?",
 }
 
 
