@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "key": [
+    "suite",
+    "test_id"
+  ],
+  "columns": {
+    "suite": {
+      "required": true,
+      "format": "sku"
+    },
+    "test_id": {
+      "required": true,
+      "format": "sku"
+    },
+    "result": {
+      "required": true,
+      "choices": [
+        "pass",
+        "fail",
+        "skip"
+      ]
+    },
+    "duration_ms": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    }
+  }
+}
