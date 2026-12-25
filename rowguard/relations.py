@@ -28,3 +28,15 @@ def resolve(names, spec):
         return []
     return [(positions[a], positions[b], fields[a]["type"], fields[b]["type"])
             for a, b in spec.get("less_equal", []) if a in positions and b in positions]
+
+
+def violations(row, pairs):
+    for left, right, first, second in pairs:
+        if max(left, right) >= len(row):
+            continue
+        a, b = row[left], row[right]
+        if not valid(first, a) or not valid(second, b):
+            continue
+        reversed_order = a > b if first == "date" else amount(a) > amount(b)
+        if reversed_order:
+            yield right + 1
