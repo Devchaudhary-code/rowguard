@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "columns": {
+    "item": {
+      "required": true,
+      "unique": true
+    },
+    "barcode": {
+      "required": true,
+      "format": "upc_a",
+      "unique": true
+    },
+    "label": {
+      "required": true,
+      "max_length": 40
+    }
+  }
+}

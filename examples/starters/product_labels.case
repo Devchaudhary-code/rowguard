@@ -1,0 +1,7 @@
+{
+  "pass": "item,barcode,label\nA,036000291452,Tea\n",
+  "review": "item,barcode,label\nA,36000291452,Tea\n",
+  "issues": {
+    "format": 1
+  }
+}
