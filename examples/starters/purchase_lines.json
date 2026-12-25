@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "key": [
+    "order_id",
+    "line"
+  ],
+  "columns": {
+    "order_id": {
+      "required": true,
+      "format": "digits"
+    },
+    "line": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    },
+    "sku": {
+      "required": true,
+      "format": "sku"
+    },
+    "units": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}

@@ -11,3 +11,4 @@ from the project root to exercise the catalog.
 | Contract | What the review example catches |
 | --- | --- |
 | [stock_levels](stock_levels.json) | Negative on-hand inventory |
+| [purchase_lines](purchase_lines.json) | Repeated line number on one order |
