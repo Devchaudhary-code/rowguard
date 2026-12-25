@@ -24,3 +24,4 @@
 {"name":"a_string_order_switch","table":{"ordered":"yes"}}
 {"name":"an_empty_key_list","table":{"key":[]}}
 {"name":"bare_string_keys","table":{"key":"x"}}
+{"name":"unlisted_key_fields","table":{"key":["y"]}}
