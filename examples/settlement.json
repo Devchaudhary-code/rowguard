@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "columns": {
+    "reference": {"unique": true, "required": true},
+    "net_eur": {"type": "decimal", "total": "27.45", "required": true}
+  }
+}
