@@ -24,4 +24,9 @@ def scan(stream, spec=None, delimiter="comma", limit=50):
             for code in problems(value, rule):
                 result.add(code, index, pos)
         result.bad_rows += sum(result.counts.values()) != before
+    policy = spec or {}
+    if result.rows < policy.get("min_rows", 1):
+        result.add("too_few")
+    if result.rows > policy.get("max_rows", 1000000):
+        result.add("too_many")
     return result
