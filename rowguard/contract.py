@@ -1,5 +1,6 @@
 from .errors import InputError
 from .fields import problems
+from .formats import PATTERNS
 from .numbers import amount
 from .safety import formula
 from .types import KINDS
@@ -12,8 +13,11 @@ def require(condition):
 
 def column(rule):
     require(isinstance(rule, dict))
-    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total"})
+    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total", "format"})
     require(rule.get("type", "text") in KINDS)
+    if "format" in rule:
+        require(rule.get("type", "text") == "text")
+        require(isinstance(rule["format"], str) and rule["format"] in PATTERNS)
     for key in ("required", "unique"):
         require(isinstance(rule.get(key, False), bool))
 
