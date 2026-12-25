@@ -31,3 +31,4 @@ from the project root to exercise the catalog.
 | [ledger_entries](ledger_entries.json) | Unsupported transaction direction |
 | [expense_claims](expense_claims.json) | Incorrect currency spelling |
 | [monthly_budget](monthly_budget.json) | An invalid reporting month |
+| [quarterly_targets](quarterly_targets.json) | An unknown quarter |
