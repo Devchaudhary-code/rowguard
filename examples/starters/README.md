@@ -46,3 +46,4 @@ from the project root to exercise the catalog.
 | [media_assets](media_assets.json) | Unsupported file suffix spelling |
 | [localizations](localizations.json) | Duplicate locale for the same key |
 | [brand_colors](brand_colors.json) | Malformed RGB token |
+| [test_results](test_results.json) | Unknown test outcome |
