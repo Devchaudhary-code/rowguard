@@ -14,3 +14,4 @@
 {"name":"skip_unresolved_composite_key_columns","csv":"a\n1\n1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"missing":1}}
 {"name":"compare_key_values_across_multiline_records","csv":"a,b\n\"one\ntwo\",2\n\"one\ntwo\",2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"duplicate_key":1},"affected":1}
 {"name":"check_a_key_before_a_truncated_nonkey_tail","csv":"a,b\n1\n1,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a"]},"issues":{"width":1,"duplicate_key":1},"affected":2}
+{"name":"do_not_infer_a_key_from_missing_trailing_cells","csv":"b,a\nx\nx,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"width":1},"affected":1}
