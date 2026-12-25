@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "activation",
+      "expiry"
+    ]
+  ],
+  "columns": {
+    "subscription": {
+      "required": true,
+      "unique": true
+    },
+    "activation": {
+      "required": true,
+      "type": "date"
+    },
+    "expiry": {
+      "required": true,
+      "type": "date"
+    },
+    "renew": {
+      "required": true,
+      "type": "boolean"
+    }
+  }
+}
