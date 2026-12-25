@@ -1,4 +1,5 @@
 ADVICE = {
+    "comparison": "Check that the left value does not exceed this field.",
     "early": "Confirm the start of the permitted date range.",
     "late": "Check the final permitted date.",
     "scale": "Verify fractional digits before rounding the source amount.",

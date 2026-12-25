@@ -2,6 +2,7 @@ from .errors import InputError
 from .fields import problems
 from .formats import PATTERNS
 from .numbers import amount
+from .relations import validate_pairs
 from .safety import formula
 from .types import KINDS, valid
 
@@ -52,7 +53,7 @@ def column(rule):
 
 def compile_contract(spec):
     require(isinstance(spec, dict))
-    require(spec.keys() <= {"version", "columns", "min_rows", "max_rows", "ordered", "key"})
+    require(spec.keys() <= {"version", "columns", "min_rows", "max_rows", "ordered", "key", "less_equal"})
     require(type(spec.get("version")) is int and spec["version"] == 1)
     fields = spec.get("columns")
     require(isinstance(fields, dict) and 1 <= len(fields) <= 256)
@@ -66,4 +67,6 @@ def compile_contract(spec):
         require(len(set(key)) == len(key))
     low, high = spec.get("min_rows", 1), spec.get("max_rows", 1000000)
     require(type(low) is int and type(high) is int and 0 <= low <= high <= 1000000)
-    return {**spec, "columns": {k: column(v) for k, v in fields.items()}}
+    compiled = {k: column(v) for k, v in fields.items()}
+    validate_pairs(spec.get("less_equal", []), compiled)
+    return {**spec, "columns": compiled}
