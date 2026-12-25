@@ -1,1 +1,2 @@
 {"name":"flag_a_zero_byte_file","csv":"","issues":{"no_header":1,"too_few":1}}
+{"name":"require_data_by_default","csv":"a,b\n","issues":{"too_few":1}}
