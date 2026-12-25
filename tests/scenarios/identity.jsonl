@@ -7,3 +7,4 @@
 {"name":"report_missing_key_parts_on_every_affected_row","csv":"a,b\n1,\n1,\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"blank_key":2},"affected":2}
 {"name":"count_padding_and_missing_identity_together","csv":"a,b\n ,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"blank_key":1,"padding":1},"affected":1}
 {"name":"keep_independent_unique_sets_per_column","csv":"a,b\nA,B\nB,A\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}}}}
+{"name":"ignore_empty_values_for_optional_uniqueness","csv":"a,b\n,x\n,y\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}}}}
