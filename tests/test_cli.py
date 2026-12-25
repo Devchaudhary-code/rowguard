@@ -116,3 +116,12 @@ class CLI(unittest.TestCase):
             self.assertFalse(run.stdout)
             self.assertNotIn(b"secret", run.stderr)
             self.assertNotIn(b"private_name", run.stderr)
+
+    def test_invoice_walkthrough(self):
+        args = ("check", "-", "-c", "examples/starters/invoices.json")
+        data = b"invoice,issued,due,gross\nI1,2026-03-01,2026-02-01,8.35\n"
+        run = invoke(*args, data=data)
+        self.assertEqual(run.returncode, 1)
+        self.assertIn(b"record 1 / column 3 / comparison", run.stdout)
+        amended = data.replace(b"2026-02-01", b"2026-04-01")
+        self.assertEqual(invoke(*args, data=amended).returncode, 0)
