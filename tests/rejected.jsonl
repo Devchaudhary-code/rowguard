@@ -28,3 +28,4 @@
 {"name":"repeated_key_components","table":{"key":["x","x"]}}
 {"name":"nested_key_arrays","table":{"key":[["x"]]}}
 {"name":"null_rule_types","rule":{"type":null}}
+{"name":"string_uniqueness_flags","rule":{"unique":"true"}}
