@@ -9,3 +9,4 @@
 {"name":"match_multiline_choices_exactly","csv":"value\n\"A\nB\"\n","contract":{"columns":{"value":{"choices":["A\nB"]}}}}
 {"name":"report_both_type_and_category_mismatch","csv":"value\n\"abc\"\n","contract":{"columns":{"value":{"type":"integer","choices":["1"]}}},"issues":{"type":1,"choice":1},"affected":1}
 {"name":"accept_signed_ledger_integers","csv":"value\n\"-203\"\n","contract":{"columns":{"value":{"type":"integer"}}}}
+{"name":"reject_decimal_spelling_for_whole_numbers","csv":"value\n\"2.0\"\n","contract":{"columns":{"value":{"type":"integer"}}},"issues":{"type":1},"affected":1}
