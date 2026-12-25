@@ -43,3 +43,4 @@ from the project root to exercise the catalog.
 | [support_queue](support_queue.json) | Unsupported priority |
 | [release_inventory](release_inventory.json) | Incomplete version string |
 | [hardware_inventory](hardware_inventory.json) | Duplicate hardware address |
+| [media_assets](media_assets.json) | Unsupported file suffix spelling |

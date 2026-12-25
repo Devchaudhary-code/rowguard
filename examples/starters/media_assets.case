@@ -1,0 +1,7 @@
+{
+  "pass": "asset,extension,bytes\nA,png,44\n",
+  "review": "asset,extension,bytes\nA,.png,44\n",
+  "issues": {
+    "format": 1
+  }
+}
