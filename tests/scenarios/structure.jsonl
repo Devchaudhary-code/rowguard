@@ -8,3 +8,4 @@
 {"name":"count_each_repeated_header_after_the_first","csv":"x,x,x\n1,2,3\n","issues":{"duplicate_header":2}}
 {"name":"retain_case_sensitive_header_identity","csv":"x,X\n1,2\n"}
 {"name":"detect_a_formula_in_a_header","csv":"@name,b\n1,2\n","issues":{"formula":1}}
+{"name":"preserve_the_distinction_between_absent_and_extra_fields","csv":"a,c\n1,2\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"missing":1,"unexpected":1}}
