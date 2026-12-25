@@ -13,3 +13,4 @@
 {"name":"read_escaped_pipes_in_quoted_descriptions","csv":"id|note\n1|\"A|B\"\n","contract":null,"delimiter":"pipe"}
 {"name":"detect_an_incorrect_delimiter_with_expected_columns","csv":"a;b\n1;2\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"missing":2,"unexpected":1}}
 {"name":"count_a_row_with_an_extra_trailing_separator","csv":"x,y\n1,2,\n","issues":{"width":1},"affected":1}
+{"name":"inspect_extra_cells_for_formulas","csv":"x\n1,=2\n","issues":{"width":1,"formula":1},"affected":1}
