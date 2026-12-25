@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "key": [
+    "date",
+    "base",
+    "quote"
+  ],
+  "columns": {
+    "date": {
+      "required": true,
+      "type": "date"
+    },
+    "base": {
+      "required": true,
+      "format": "currency"
+    },
+    "quote": {
+      "required": true,
+      "format": "currency"
+    },
+    "rate": {
+      "required": true,
+      "type": "decimal",
+      "min": "0.000001",
+      "scale": 6
+    }
+  }
+}
