@@ -6,3 +6,4 @@
 {"name":"flag_trailing_header_padding","csv":"a ,b\n1,2\n","issues":{"header":1}}
 {"name":"reject_a_tab_in_a_comma_separated_header","csv":"a\tb,c\n1,2\n","issues":{"header":1}}
 {"name":"count_each_repeated_header_after_the_first","csv":"x,x,x\n1,2,3\n","issues":{"duplicate_header":2}}
+{"name":"retain_case_sensitive_header_identity","csv":"x,X\n1,2\n"}
