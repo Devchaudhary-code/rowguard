@@ -2,3 +2,4 @@
 {"name":"retain_a_refund_expressed_in_cents","csv":"value\n\"-19.30\"\n","contract":{"columns":{"value":{"type":"decimal","scale":2}}}}
 {"name":"flag_an_extra_trailing_zero","csv":"value\n\"4.000\"\n","contract":{"columns":{"value":{"type":"decimal","scale":2}}},"issues":{"scale":1},"affected":1}
 {"name":"enforce_zero_fractional_digits","csv":"value\n\"1.0\"\n","contract":{"columns":{"value":{"type":"decimal","scale":0}}},"issues":{"scale":1},"affected":1}
+{"name":"avoid_a_scale_diagnostic_on_invalid_syntax","csv":"value\n\"3.4.5\"\n","contract":{"columns":{"value":{"type":"decimal","scale":2}}},"issues":{"type":1},"affected":1}
