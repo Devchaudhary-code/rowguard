@@ -17,3 +17,4 @@ from the project root to exercise the catalog.
 | [discounts](discounts.json) | Discount beyond 100 percent |
 | [fulfilment](fulfilment.json) | Shipment predates order |
 | [returns](returns.json) | Returned units exceed shipped units |
+| [product_labels](product_labels.json) | Barcode stripped of a leading zero |
