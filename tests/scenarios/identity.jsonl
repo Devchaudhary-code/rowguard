@@ -15,3 +15,4 @@
 {"name":"compare_key_values_across_multiline_records","csv":"a,b\n\"one\ntwo\",2\n\"one\ntwo\",2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"duplicate_key":1},"affected":1}
 {"name":"check_a_key_before_a_truncated_nonkey_tail","csv":"a,b\n1\n1,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a"]},"issues":{"width":1,"duplicate_key":1},"affected":2}
 {"name":"do_not_infer_a_key_from_missing_trailing_cells","csv":"b,a\nx\nx,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"width":1},"affected":1}
+{"name":"count_every_repeat_in_a_three_row_key_group","csv":"a,b\nx,y\nx,y\nx,y\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"duplicate_key":2},"affected":2}
