@@ -47,3 +47,4 @@ from the project root to exercise the catalog.
 | [localizations](localizations.json) | Duplicate locale for the same key |
 | [brand_colors](brand_colors.json) | Malformed RGB token |
 | [test_results](test_results.json) | Unknown test outcome |
+| [sensor_readings](sensor_readings.json) | Relative humidity out of range |
