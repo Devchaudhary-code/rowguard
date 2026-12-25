@@ -1,3 +1,4 @@
 {"name":"missing_version","raw":"{\"columns\":{\"x\":{}}}"}
 {"name":"duplicate_version_declarations","raw":"{\"version\":2,\"version\":1,\"columns\":{\"x\":{}}}"}
 {"name":"duplicate_column_labels","raw":"{\"version\":1,\"columns\":{\"x\":{},\"x\":{}}}"}
+{"name":"overridden_type_declarations","raw":"{\"version\":1,\"columns\":{\"x\":{\"type\":\"date\",\"type\":\"text\"}}}"}
