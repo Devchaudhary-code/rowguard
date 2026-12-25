@@ -60,7 +60,7 @@ All findings still count.
 
 | Exit | Decision |
 | --- | --- |
-| 0 | All configured checks passed, or inference completed |
+| 0 | All configured checks passed, or inference or contract lint completed |
 | 1 | Review findings before import |
 | 2 | Usage, parsing, resource or file error. Discard output |
 
