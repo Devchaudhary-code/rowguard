@@ -45,3 +45,16 @@ def execute(args):
             status = int(bool(result.counts))
     emit(payload, args.output)
     return status
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        return execute(args)
+    except InputError as error:
+        print(f"rowguard: {error}", file=sys.stderr)
+    except FileExistsError:
+        print("rowguard: output already exists.", file=sys.stderr)
+    except (OSError, ValueError):
+        print("rowguard: cannot read input or write output.", file=sys.stderr)
+    return 2
