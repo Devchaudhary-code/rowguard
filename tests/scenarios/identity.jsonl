@@ -3,3 +3,4 @@
 {"name":"keep_zero_padded_keys_distinct","csv":"a,b\n01,2\n1,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
 {"name":"avoid_collisions_between_concatenated_key_parts","csv":"a,b\nab,c\na,bc\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
 {"name":"avoid_collisions_on_pipe_characters","csv":"a,b\nx|y,z\nx,y|z\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
+{"name":"preserve_mixed_case_identifiers","csv":"a,b\nSKU,1\nsku,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
