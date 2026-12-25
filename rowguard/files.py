@@ -2,7 +2,7 @@ import io
 import os
 import sys
 import stat
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 
 from .config import decode
 from .errors import InputError
@@ -40,7 +40,15 @@ def source(path):
 def emit(payload, path):
     raw = payload.encode("utf-8")
     if path is None:
-        sys.stdout.buffer.write(raw)
+        output = sys.stdout.buffer
+        try:
+            output.write(raw)
+            output.flush()
+        except OSError:
+            # Do not retry a failed buffered write at interpreter shutdown.
+            with suppress(OSError):
+                output.close()
+            raise
         return
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
     fd = os.open(path, flags, 0o600)

@@ -8,8 +8,11 @@ Use an immutable snapshot for validation and subsequent import.
 - The runtime uses the standard library, no telemetry, subprocesses or server.
   An AST test guards the import list. It is not a sandbox.
 - Reports contain issue categories, counts and positions. These can reveal
-  business activity. Inferred contracts contain source headers. Shell history,
-  invalid CLI argument diagnostics and process listings can include paths.
+  business activity. Inference treats the first record as a header and writes it
+  into the contract. Check for a header before inference to avoid disclosing a
+  data row. Shell history and process listings can include paths.
+- Use the exact source delimiter and verify the expected column names. A
+  delimiter mismatch can hide fields from individual checks.
 - HTML has no scripts or remote dependencies. Formula detection is heuristic.
   Never assume a passing file is safe to open in a spreadsheet. See
   [OWASP CSV Injection](https://owasp.org/www-community/attacks/CSV_Injection).
