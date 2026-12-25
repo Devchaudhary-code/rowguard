@@ -6,3 +6,4 @@
 {"name":"a_top_level_array","raw":"[{\"version\":1}]"}
 {"name":"concatenated_objects","raw":"{\"version\":1,\"columns\":{\"x\":{}}}{}"}
 {"name":"an_incomplete_field_object","raw":"{\"version\":1,\"columns\":{\"a\":"}
+{"name":"missing_column_map","raw":"{\"version\":1}"}
