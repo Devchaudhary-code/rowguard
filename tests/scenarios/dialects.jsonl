@@ -6,3 +6,4 @@
 {"name":"count_trailing_empty_cells","csv":"a,b\nx,\n","contract":null,"rows":1}
 {"name":"reject_an_unterminated_multiline_cell","csv":"a\n\"x\ny\n","invalid":true}
 {"name":"reject_a_suffix_after_a_closing_quote","csv":"a\n\"x\"trailing\n","invalid":true}
+{"name":"allow_commas_inside_a_header","csv":"\"last, first\",id\nDoe,3\n","contract":{"columns":{"last, first":{},"id":{}}}}
