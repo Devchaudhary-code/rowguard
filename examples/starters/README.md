@@ -1,0 +1,12 @@
+# Starter contracts
+
+Choose a JSON file and copy it to a private directory. Edit its header names,
+keys, bounds, date conventions and allowed categories to match your source.
+These are examples, not industry standards. No external records are consulted.
+
+Each adjacent `.case` file is JSON containing two synthetic CSV strings and
+the expected issue counts for the second. Run `python -m unittest -v tests.test_starters`
+from the project root to exercise the catalog.
+
+| Contract | What the review example catches |
+| --- | --- |
