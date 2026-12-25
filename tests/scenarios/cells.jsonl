@@ -20,3 +20,4 @@
 {"name":"accept_negative_lower_endpoint","csv":"value\n\"-2.0\"\n","contract":{"columns":{"value":{"type":"decimal","min":"-2"}}}}
 {"name":"accept_maximum_digit_budget","csv":"value\n\"99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"\n","contract":{"columns":{"value":{"type":"integer"}}}}
 {"name":"refuse_oversized_integer_strings","csv":"value\n\"999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999\"\n","contract":{"columns":{"value":{"type":"integer"}}},"issues":{"type":1},"affected":1}
+{"name":"include_a_sign_in_the_numeric_length_limit","csv":"value\n\"-11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111\"\n","contract":{"columns":{"value":{"type":"decimal"}}},"issues":{"formula":1,"type":1},"affected":1}
