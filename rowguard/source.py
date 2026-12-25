@@ -5,9 +5,18 @@ from .errors import InputError
 DELIMITERS = {"comma": ",", "semicolon": ";", "tab": "\t", "pipe": "|"}
 
 
+def lines(stream):
+    remaining = 128 * 1024 * 1024
+    while line := stream.readline(262145):
+        remaining -= len(line)
+        if remaining < 0 or len(line) > 262144:
+            raise InputError("Input or physical line exceeds limit.")
+        yield line
+
+
 def records(stream, delimiter="comma"):
     try:
-        reader = csv.reader(stream, delimiter=DELIMITERS[delimiter], strict=True)
+        reader = csv.reader(lines(stream), delimiter=DELIMITERS[delimiter], strict=True)
         for row in reader:
             if len(row) > 256:
                 raise InputError("Too many fields in a record.")
