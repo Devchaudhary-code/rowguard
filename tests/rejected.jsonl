@@ -1,1 +1,2 @@
 {"name":"missing_version","raw":"{\"columns\":{\"x\":{}}}"}
+{"name":"duplicate_version_declarations","raw":"{\"version\":2,\"version\":1,\"columns\":{\"x\":{}}}"}
