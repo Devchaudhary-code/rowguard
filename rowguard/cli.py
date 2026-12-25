@@ -37,6 +37,8 @@ def parser():
     root = Parser(prog="rowguard", description="Offline CSV quality gate")
     root.add_argument("--version", action="version", version=__version__)
     commands = root.add_subparsers(dest="command", required=True)
+    lint = commands.add_parser("lint", help="validate a JSON contract without input data")
+    lint.add_argument("contract", help="version 1 JSON rules")
     check = commands.add_parser("check", help="inspect a table and return 1 for findings")
     check.add_argument("-c", "--contract", action=Once, help="version 1 JSON rules")
     check.add_argument("-f", "--format", action=Once, choices=FORMATS, default="text")
@@ -53,6 +55,10 @@ def parser():
 
 
 def execute(args):
+    if args.command == "lint":
+        spec = load_contract(args.contract)
+        emit(f"VALID | {len(spec['columns'])} columns\n", None)
+        return 0
     if args.command == "check":
         if not 0 <= args.limit <= 1000:
             raise InputError("Sample limit must be between 0 and 1000.")
