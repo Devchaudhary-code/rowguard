@@ -3,3 +3,4 @@
 {"name":"flag_leading_nonbreaking_spaces","csv":"value\n\" text\"\n","contract":{"columns":{"value":{}}},"issues":{"padding":1},"affected":1}
 {"name":"reject_embedded_null_bytes","csv":"value\n\"x\u0000y\"\n","contract":{"columns":{"value":{}}},"issues":{"nul":1},"affected":1}
 {"name":"treat_astral_characters_as_one_code_point","csv":"value\n\"🙂\"\n","contract":{"columns":{"value":{"max_length":1}}}}
+{"name":"count_combining_marks_in_length_limits","csv":"value\n\"é\"\n","contract":{"columns":{"value":{"max_length":1}}},"issues":{"length":1},"affected":1}
