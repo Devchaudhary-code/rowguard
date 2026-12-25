@@ -14,3 +14,14 @@ def check_header(names, result):
         if formula(name):
             result.add("formula", 0, pos)
         seen.add(name)
+
+
+def compare(names, spec, result):
+    fields = spec["columns"]
+    for pos, name in enumerate(names, 1):
+        if name not in fields:
+            result.add("unexpected", 0, pos)
+    for name in fields.keys() - set(names):
+        result.add("missing")
+    if spec.get("ordered") and list(fields) != names:
+        result.add("order")
