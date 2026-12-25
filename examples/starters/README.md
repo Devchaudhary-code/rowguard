@@ -29,3 +29,4 @@ from the project root to exercise the catalog.
 | [invoices](invoices.json) | Due date precedes billing date |
 | [payment_allocations](payment_allocations.json) | Payment exceeds outstanding balance |
 | [ledger_entries](ledger_entries.json) | Unsupported transaction direction |
+| [expense_claims](expense_claims.json) | Incorrect currency spelling |

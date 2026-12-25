@@ -1,0 +1,7 @@
+{
+  "pass": "claim,date,amount,currency\nC1,2026-10-10,15.00,EUR\n",
+  "review": "claim,date,amount,currency\nC1,2026-10-10,15.00,eur\n",
+  "issues": {
+    "format": 1
+  }
+}

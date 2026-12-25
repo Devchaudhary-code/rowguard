@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "columns": {
+    "claim": {
+      "required": true,
+      "unique": true
+    },
+    "date": {
+      "required": true,
+      "type": "date"
+    },
+    "amount": {
+      "required": true,
+      "type": "decimal",
+      "scale": 2,
+      "min": "0"
+    },
+    "currency": {
+      "required": true,
+      "format": "currency"
+    }
+  }
+}
