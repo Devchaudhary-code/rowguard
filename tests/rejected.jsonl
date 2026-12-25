@@ -5,3 +5,4 @@
 {"name":"a_null_document","raw":"null"}
 {"name":"a_top_level_array","raw":"[{\"version\":1}]"}
 {"name":"concatenated_objects","raw":"{\"version\":1,\"columns\":{\"x\":{}}}{}"}
+{"name":"an_incomplete_field_object","raw":"{\"version\":1,\"columns\":{\"a\":"}
