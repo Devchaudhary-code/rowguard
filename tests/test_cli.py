@@ -45,3 +45,11 @@ class CLI(unittest.TestCase):
             run = invoke("check", "-", "-c", contract, data=b"date\nyesterday\n")
             self.assertEqual(run.returncode, 1)
             self.assertIn(b"type:", run.stdout)
+
+    def test_collision(self):
+        with tempfile.TemporaryDirectory() as root:
+            file = Path(root) / "source.csv"
+            file.write_bytes(b"a\n1\n")
+            run = invoke("check", str(file), "-o", str(file))
+            self.assertEqual(run.returncode, 2)
+            self.assertEqual(file.read_bytes(), b"a\n1\n")
