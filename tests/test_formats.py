@@ -30,3 +30,7 @@ class Formats(unittest.TestCase):
     def test_country2(self):
         self.assert_format("country2", ["DE","IN"],
                            ["de","GBR","1A"])
+
+    def test_country3(self):
+        self.assert_format("country3", ["DEU","IND"],
+                           ["DE","usa","DE1"])
