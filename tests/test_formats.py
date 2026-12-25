@@ -114,3 +114,13 @@ class Formats(unittest.TestCase):
     def test_ticket(self):
         self.assert_format("ticket", ["OPS-17","A2-1"],
                            ["OPS-0","ops-1","1A-1"])
+
+    def test_registry(self):
+        from pathlib import Path
+        from rowguard.formats import PATTERNS
+
+        table = (Path(__file__).resolve().parents[1] / "docs" / "formats.md").read_text(
+            encoding="utf-8")
+        for name in PATTERNS:
+            self.assertTrue(hasattr(self, "test_" + name))
+            self.assertIn(f"| {name} |", table)
