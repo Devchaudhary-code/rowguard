@@ -11,3 +11,4 @@
 {"name":"floating_point_version_numbers","raw":"{\"version\":1.0,\"columns\":{\"x\":{}}}"}
 {"name":"string_versions","table":{"version":"1"}}
 {"name":"an_array_of_column_names","table":{"columns":["sku"]}}
+{"name":"null_field_definitions","table":{"columns":{"sku":null}}}
