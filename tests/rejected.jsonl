@@ -60,3 +60,4 @@
 {"name":"self_comparisons","table":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["b","b"]]}}
 {"name":"nonexistent_comparison_columns","table":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","other"]]}}
 {"name":"repeated_comparison_pairs","table":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"],["a","b"]]}}
+{"name":"mixed_date_and_price_comparisons","table":{"columns":{"a":{"type":"date"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]}}
