@@ -1,0 +1,7 @@
+{
+  "pass": "warehouse,item,units\nBER,AX-1,4\n",
+  "review": "warehouse,item,units\nBER,AX-1,-3\n",
+  "issues": {
+    "below_min": 1
+  }
+}

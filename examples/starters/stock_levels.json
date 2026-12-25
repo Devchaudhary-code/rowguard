@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "key": [
+    "warehouse",
+    "item"
+  ],
+  "columns": {
+    "warehouse": {
+      "required": true,
+      "format": "sku"
+    },
+    "item": {
+      "required": true,
+      "format": "sku"
+    },
+    "units": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    }
+  }
+}
