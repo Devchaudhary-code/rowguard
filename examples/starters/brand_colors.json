@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "columns": {
+    "token": {
+      "required": true,
+      "format": "slug",
+      "unique": true
+    },
+    "color": {
+      "required": true,
+      "format": "hex_color"
+    }
+  }
+}
