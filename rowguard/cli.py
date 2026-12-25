@@ -22,7 +22,9 @@ def parser():
     check.add_argument("-c", "--contract", help="version 1 JSON rules")
     check.add_argument("-f", "--format", choices=FORMATS, default="text")
     check.add_argument("--limit", type=int, default=50, help="sample size (0–1000)")
-    check.add_argument("input", help="CSV file or - for stdin")
-    check.add_argument("-d", "--delimiter", choices=DELIMITERS, default="comma")
-    check.add_argument("-o", "--output", help="new file, defaults to stdout")
+    draft = commands.add_parser("infer", help="draft a contract containing column names")
+    for command in (check, draft):
+        command.add_argument("input", help="CSV file or - for stdin")
+        command.add_argument("-d", "--delimiter", choices=DELIMITERS, default="comma")
+        command.add_argument("-o", "--output", help="new file, defaults to stdout")
     return root
