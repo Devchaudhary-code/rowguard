@@ -29,6 +29,7 @@ name on subsequent runs. Rowguard refuses to replace files.
 ```sh
 python -m rowguard check export.csv
 python -m rowguard infer export.csv -o private-rules.json
+python -m rowguard lint private-rules.json
 python -m rowguard check next.csv -c private-rules.json -f json --limit 0
 ```
 
