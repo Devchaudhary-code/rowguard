@@ -88,3 +88,16 @@ class CLI(unittest.TestCase):
         self.assertEqual(run.returncode, 1)
         self.assertIn(b"1 additional findings omitted", run.stdout)
         self.assertNotIn(b"private", run.stdout)
+
+    def test_missing_columns(self):
+        data = b"order_id,line,amount,note\nA,1,2.50,ok\n"
+        for fmt in ("json", "text", "html"):
+            run = invoke("check", "-", "-c", "examples/orders.json", "-f", fmt, data=data)
+            self.assertEqual(run.returncode, 1, run.stderr)
+            self.assertNotIn(b"currency", run.stdout)
+            if fmt == "json":
+                issues = json.loads(run.stdout)["samples"]
+                self.assertEqual([(i["column"], i["contract_column"]) for i in issues],
+                                 [(0, 3), (0, 5)])
+            else:
+                self.assertIn(b"contract column 5", run.stdout)

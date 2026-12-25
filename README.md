@@ -68,6 +68,9 @@ Record numbers start at 1 after the header. Quoted newlines stay inside one
 record. Zero means header/table or no specific column. Aggregate findings
 can fail a batch even when the affected record count is zero.
 
+Missing header samples include a one-based `contract_column` in the order
+fields appear in the contract. Their source column remains zero in JSON.
+
 ## Development
 
 ```sh

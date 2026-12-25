@@ -39,3 +39,7 @@ syntax hint requiring a dotted domain, with no deliverability check.
 Inference examines all records. It prefers integer, decimal, date, boolean,
 email, then text. Leading-zero codes stay text. All-blank columns become optional
 text. Always review required flags and add business keys, amounts and categories.
+
+Formula-like headers are invalid. Each choice must satisfy the column type,
+range, length and cell safety checks. Duplicate keys are checked even on
+wrong-width records when every key position exists.

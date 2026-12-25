@@ -17,3 +17,10 @@ class Contract(unittest.TestCase):
                       {"columns": {" ": {}}}, {"extra": 0}, {"ordered": 1}):
             with self.assertRaises(InputError):
                 compile_contract({"version": 1, "columns": {"x": {}}, **patch})
+
+    def test_choice_safety(self):
+        for spec in ({"x": {"choices": ["=x"]}}, {"=x": {}}):
+            with self.assertRaises(InputError):
+                compile_contract({"version": 1, "columns": spec})
+        compile_contract({"version": 1, "columns": {
+            "x": {"type": "integer", "choices": ["-1", "2"]}}})

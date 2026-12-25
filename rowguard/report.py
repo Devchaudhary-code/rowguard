@@ -25,7 +25,9 @@ def report(result):
                         ((k, v, ADVICE[k]) for k, v in data["counts"].items()))
     if result.samples:
         details += table("Finding locations", ["Record", "Column", "Check"],
-                         ((s["record"], s["column"], s["code"]) for s in result.samples))
+                         ((s["record"], f"contract column {s['contract_column']}"
+                           if "contract_column" in s else s["column"], s["code"])
+                          for s in result.samples))
         details += "<p>Record 0 means header or table. Column 0 means table or row.</p>"
     if data["omitted"]:
         details += f"<p>{data['omitted']:,} additional findings omitted.</p>"

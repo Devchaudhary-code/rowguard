@@ -1,5 +1,7 @@
 from .errors import InputError
+from .fields import problems
 from .numbers import amount
+from .safety import formula
 from .types import KINDS
 
 
@@ -21,13 +23,15 @@ def column(rule):
             require(isinstance(rule[key], str) and amount(rule[key]) is not None)
     if "min" in rule and "max" in rule:
         require(amount(rule["min"]) <= amount(rule["max"]))
+    size = rule.get("max_length", 131072)
+    require(type(size) is int and 1 <= size <= 131072)
     if "choices" in rule:
         choices = rule["choices"]
         require(isinstance(choices, list) and 0 < len(choices) <= 500)
-        require(all(isinstance(x, str) and x.strip() == x and x for x in choices))
+        require(all(isinstance(x, str) and x.strip() == x and 0 < len(x) <= size for x in choices))
         require(len(set(choices)) == len(choices))
-    size = rule.get("max_length", 1)
-    require(type(size) is int and 1 <= size <= 131072)
+        constraints = {k: v for k, v in rule.items() if k != "choices"}
+        require(all(not any(problems(value, constraints)) for value in choices))
     return dict(rule)
 
 
@@ -38,7 +42,7 @@ def compile_contract(spec):
     fields = spec.get("columns")
     require(isinstance(fields, dict) and 1 <= len(fields) <= 256)
     require(all(isinstance(k, str) and k.strip() == k and 0 < len(k) <= 256
-                and k.isprintable() for k in fields))
+                and k.isprintable() and not formula(k) for k in fields))
     require(isinstance(spec.get("ordered", False), bool))
     if "key" in spec:
         key = spec["key"]
