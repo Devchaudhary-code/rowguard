@@ -6,3 +6,4 @@
 {"name":"catch_compatibility_variants_of_equals","csv":"value\n\"＝2\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
 {"name":"flag_expression_shaped_negatives","csv":"value\n\"-1+2\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
 {"name":"preserve_a_hyphen_inside_text","csv":"value\n\"item-123\"\n","contract":{"columns":{"value":{}}}}
+{"name":"do_not_evaluate_arithmetic_inside_descriptions","csv":"value\n\"a = 1 + 1\"\n","contract":{"columns":{"value":{}}}}
