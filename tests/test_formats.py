@@ -14,3 +14,7 @@ class Formats(unittest.TestCase):
 
     def test_digits(self):
         self.assert_format("digits", ["000", "1"], ["", "１", "-1", "3.4"])
+
+    def test_postal_de(self):
+        self.assert_format("postal_de", ["01067","94469"],
+                           ["1234","D-12345","123456"])
