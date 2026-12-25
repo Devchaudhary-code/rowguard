@@ -1,0 +1,5 @@
+order_id,line,shipped,amount,currency,note
+001,1,2024-02-29,3.50,EUR,"Blue, small"
+001,2,,5.25,EUR,"Gift wrap
+requested"
+002,1,2024-03-01,123.45,USD,
