@@ -27,3 +27,4 @@ from the project root to exercise the catalog.
 | [fleet_register](fleet_register.json) | Ambiguous letter in a VIN |
 | [odometer](odometer.json) | Odometer reading decreases |
 | [invoices](invoices.json) | Due date precedes billing date |
+| [payment_allocations](payment_allocations.json) | Payment exceeds outstanding balance |
