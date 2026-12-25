@@ -24,3 +24,10 @@ class Contract(unittest.TestCase):
                 compile_contract({"version": 1, "columns": spec})
         compile_contract({"version": 1, "columns": {
             "x": {"type": "integer", "choices": ["-1", "2"]}}})
+
+    def test_format_policy(self):
+        for rule in ({"format": "unknown"}, {"format": []},
+                     {"type": "integer", "format": "digits"},
+                     {"format": "digits", "choices": ["1A"]}):
+            with self.subTest(rule=rule), self.assertRaises(InputError):
+                compile_contract({"version": 1, "columns": {"code": rule}})
