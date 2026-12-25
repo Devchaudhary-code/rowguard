@@ -11,3 +11,4 @@ membership or check digits. Inference never selects a format automatically.
 | --- | --- | --- |
 | digits | One or more ASCII digits | 007 |
 | postal_de | Five-digit German postal codes | 01067 |
+| zip_us | US ZIP and ZIP+4 codes | 02108 |

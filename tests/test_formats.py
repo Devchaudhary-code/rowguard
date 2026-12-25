@@ -18,3 +18,7 @@ class Formats(unittest.TestCase):
     def test_postal_de(self):
         self.assert_format("postal_de", ["01067","94469"],
                            ["1234","D-12345","123456"])
+
+    def test_zip_us(self):
+        self.assert_format("zip_us", ["02108","90210-1234"],
+                           ["902101234","123","12345-12"])
