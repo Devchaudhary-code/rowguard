@@ -1,0 +1,12 @@
+# Text formats
+
+Set `"format": "digits"` on a text field to retain leading zeroes while
+requiring ASCII digits. Set `required` separately. Empty optional values skip
+format checks. Patterns match the entire value without normalization.
+
+These are syntax checks. They do not verify assignment, ownership, country
+membership or check digits. Inference never selects a format automatically.
+
+| Name | Accepted shape | Example |
+| --- | --- | --- |
+| digits | One or more ASCII digits | 007 |

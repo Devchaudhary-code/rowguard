@@ -1,3 +1,4 @@
+from .formats import matches
 from .numbers import amount
 from .safety import formula
 from .types import valid
@@ -20,6 +21,8 @@ def problems(value, rule):
         yield "below_min"
     elif "max" in rule and amount(value) > amount(rule["max"]):
         yield "above_max"
+    if "format" in rule and not matches(rule["format"], value):
+        yield "format"
     if "choices" in rule and value not in rule["choices"]:
         yield "choice"
     if "max_length" in rule and len(value) > rule["max_length"]:
