@@ -50,3 +50,4 @@
 {"name":"a_category_shorter_than_the_minimum","rule":{"min_length":3,"choices":["AB"]}}
 {"name":"negative_scale","rule":{"type":"decimal","scale":-1}}
 {"name":"fractional_scale_settings","rule":{"type":"decimal","scale":1.5}}
+{"name":"scale_on_text_fields","rule":{"scale":2}}
