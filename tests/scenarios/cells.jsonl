@@ -7,3 +7,4 @@
 {"name":"use_case_sensitive_categories","csv":"value\n\"eur\"\n","contract":{"columns":{"value":{"choices":["EUR"]}}},"issues":{"choice":1},"affected":1}
 {"name":"preserve_comma_containing_categories","csv":"value\n\"red,blue\"\n","contract":{"columns":{"value":{"choices":["red,blue"]}}}}
 {"name":"match_multiline_choices_exactly","csv":"value\n\"A\nB\"\n","contract":{"columns":{"value":{"choices":["A\nB"]}}}}
+{"name":"report_both_type_and_category_mismatch","csv":"value\n\"abc\"\n","contract":{"columns":{"value":{"type":"integer","choices":["1"]}}},"issues":{"type":1,"choice":1},"affected":1}
