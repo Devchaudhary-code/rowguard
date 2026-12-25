@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "start_km",
+      "end_km"
+    ]
+  ],
+  "columns": {
+    "vehicle": {
+      "required": true,
+      "format": "sku"
+    },
+    "start_km": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "end_km": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    }
+  }
+}
