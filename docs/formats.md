@@ -15,3 +15,4 @@ membership or check digits. Inference never selects a format automatically.
 | postal_ca | Uppercase Canadian postal codes with a space | K1A 0B1 |
 | country2 | Two uppercase country letters | DE |
 | country3 | Three uppercase country letters | DEU |
+| currency | Three uppercase currency letters | EUR |

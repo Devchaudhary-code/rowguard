@@ -34,3 +34,7 @@ class Formats(unittest.TestCase):
     def test_country3(self):
         self.assert_format("country3", ["DEU","IND"],
                            ["DE","usa","DE1"])
+
+    def test_currency(self):
+        self.assert_format("currency", ["EUR","USD"],
+                           ["eur","EU","€"])
