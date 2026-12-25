@@ -9,3 +9,4 @@
 {"name":"missing_column_map","raw":"{\"version\":1}"}
 {"name":"future_contract_versions","table":{"version":2}}
 {"name":"floating_point_version_numbers","raw":"{\"version\":1.0,\"columns\":{\"x\":{}}}"}
+{"name":"string_versions","table":{"version":"1"}}
