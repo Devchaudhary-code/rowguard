@@ -36,3 +36,4 @@ from the project root to exercise the catalog.
 | [subscriptions](subscriptions.json) | Expiry before activation |
 | [room_bookings](room_bookings.json) | Inverted booking dates |
 | [attendance](attendance.json) | Attendance above enrolment |
+| [assessment_scores](assessment_scores.json) | Points exceed assessment maximum |
