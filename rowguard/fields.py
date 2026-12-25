@@ -12,3 +12,7 @@ def problems(value, rule):
         return
     if not valid(rule.get("type", "text"), value):
         yield "type"
+    elif "min" in rule and amount(value) < amount(rule["min"]):
+        yield "below_min"
+    elif "max" in rule and amount(value) > amount(rule["max"]):
+        yield "above_max"
