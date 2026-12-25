@@ -20,3 +20,4 @@
 {"name":"reversed_batch_bounds","table":{"min_rows":3,"max_rows":2}}
 {"name":"row_counts_beyond_the_scanner_limit","table":{"max_rows":1000001}}
 {"name":"fractional_minimum_rows","table":{"min_rows":1.5}}
+{"name":"boolean_maximum_rows","table":{"max_rows":true}}
