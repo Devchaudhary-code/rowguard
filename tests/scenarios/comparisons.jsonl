@@ -1,3 +1,4 @@
 {"name":"allow_same_day_delivery","csv":"a,b\n2026-01-01,2026-01-01\n","contract":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","b"]]}}
 {"name":"catch_delivery_before_order","csv":"a,b\n2026-02-01,2026-01-31\n","contract":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","b"]]},"issues":{"comparison":1},"affected":1}
 {"name":"respect_reordered_date_fields","csv":"b,a\n2024-02-29,2024-03-01\n","contract":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","b"]]},"issues":{"comparison":1},"affected":1}
+{"name":"skip_optional_delivery_values","csv":"a,b\n2026-01-01,\n","contract":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","b"]]}}
