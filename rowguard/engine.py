@@ -3,6 +3,7 @@ from .headers import check_header, compare
 from .keys import Keys
 from .results import Result
 from .source import records
+from .totals import Totals
 
 
 def scan(stream, spec=None, delimiter="comma", limit=50):
@@ -14,11 +15,13 @@ def scan(stream, spec=None, delimiter="comma", limit=50):
     if spec:
         compare(names, spec, result)
     rules = [fields.get(name, {}) for name in names]
+    totals = Totals(rules)
     keys = Keys()
     key = (spec or {}).get("key", [])
     positions = [names.index(name) for name in key if name in names]
     for index, row in enumerate(source, 1):
         result.rows = index
+        totals.observe(row)
         before = sum(result.counts.values())
         if len(row) != len(names):
             result.add("width", index)
@@ -35,6 +38,8 @@ def scan(stream, spec=None, delimiter="comma", limit=50):
             elif keys.repeated(0, parts):
                 result.add("duplicate_key", index)
         result.bad_rows += sum(result.counts.values()) != before
+    for pos in totals.mismatches():
+        result.add("total", 0, pos)
     policy = spec or {}
     if result.rows < policy.get("min_rows", 1):
         result.add("too_few")
