@@ -1,0 +1,7 @@
+{
+  "pass": "asset,vin,active\nV1,1HGCM82633A004352,true\n",
+  "review": "asset,vin,active\nV1,1IGCM82633A004352,true\n",
+  "issues": {
+    "format": 1
+  }
+}

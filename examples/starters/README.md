@@ -24,3 +24,4 @@ from the project root to exercise the catalog.
 | [domestic_shipping](domestic_shipping.json) | Lost leading zero on a German postal code |
 | [freight_bookings](freight_bookings.json) | Invalid container category |
 | [flight_schedule](flight_schedule.json) | Invalid local departure minute |
+| [fleet_register](fleet_register.json) | Ambiguous letter in a VIN |
