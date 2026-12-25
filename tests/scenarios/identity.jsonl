@@ -12,3 +12,4 @@
 {"name":"distinguish_decimal_strings_when_matching_keys","csv":"a,b\n1.0,2\n1.00,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
 {"name":"count_both_column_and_composite_violations","csv":"a,b\nx,y\nx,y\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}},"key":["a","b"]},"issues":{"duplicate":2,"duplicate_key":1},"affected":1}
 {"name":"skip_unresolved_composite_key_columns","csv":"a\n1\n1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"missing":1}}
+{"name":"compare_key_values_across_multiline_records","csv":"a,b\n\"one\ntwo\",2\n\"one\ntwo\",2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"duplicate_key":1},"affected":1}
