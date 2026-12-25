@@ -26,3 +26,4 @@ from the project root to exercise the catalog.
 | [flight_schedule](flight_schedule.json) | Invalid local departure minute |
 | [fleet_register](fleet_register.json) | Ambiguous letter in a VIN |
 | [odometer](odometer.json) | Odometer reading decreases |
+| [invoices](invoices.json) | Due date precedes billing date |
