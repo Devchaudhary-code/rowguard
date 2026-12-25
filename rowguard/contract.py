@@ -13,7 +13,7 @@ def require(condition):
 
 def column(rule):
     require(isinstance(rule, dict))
-    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total", "format", "min_length"})
+    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total", "format", "min_length", "scale"})
     require(rule.get("type", "text") in KINDS)
     if "format" in rule:
         require(rule.get("type", "text") == "text")
@@ -31,6 +31,9 @@ def column(rule):
     require(type(size) is int and 1 <= size <= 131072)
     minimum = rule.get("min_length", 1)
     require(type(minimum) is int and 1 <= minimum <= size)
+    if "scale" in rule:
+        require(rule.get("type") == "decimal")
+        require(type(rule["scale"]) is int and 0 <= rule["scale"] <= 126)
     if "choices" in rule:
         choices = rule["choices"]
         require(isinstance(choices, list) and 0 < len(choices) <= 500)

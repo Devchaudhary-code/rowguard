@@ -29,3 +29,6 @@ def problems(value, rule):
         yield "length"
     if "min_length" in rule and len(value) < rule["min_length"]:
         yield "too_short"
+    if "scale" in rule and amount(value) is not None:
+        if len(value.partition(".")[2]) > rule["scale"]:
+            yield "scale"
