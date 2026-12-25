@@ -86,3 +86,7 @@ class Formats(unittest.TestCase):
     def test_gtin14(self):
         self.assert_format("gtin14", ["00012345678905"],
                            ["1234567890123","0001234567890x"])
+
+    def test_container(self):
+        self.assert_format("container", ["ABCU1234567"],
+                           ["ABCA1234567","ABCU123456"])
