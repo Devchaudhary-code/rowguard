@@ -1,0 +1,7 @@
+{
+  "pass": "order_id,line,sku,units\n001,1,AX,4\n",
+  "review": "order_id,line,sku,units\n001,1,AX,4\n001,1,AX,6\n",
+  "issues": {
+    "duplicate_key": 1
+  }
+}
