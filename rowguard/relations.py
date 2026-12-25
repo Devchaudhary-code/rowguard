@@ -19,3 +19,12 @@ def validate_pairs(pairs, fields):
         kinds = {fields[k].get("type", "text") for k in pair}
         if kinds != {"date"} and not kinds <= {"integer", "decimal"}:
             raise InputError("Compare two dates or two numeric fields.")
+
+
+def resolve(names, spec):
+    fields = spec.get("columns", {})
+    positions = {name: i for i, name in enumerate(names)}
+    if len(positions) != len(names):
+        return []
+    return [(positions[a], positions[b], fields[a]["type"], fields[b]["type"])
+            for a, b in spec.get("less_equal", []) if a in positions and b in positions]
