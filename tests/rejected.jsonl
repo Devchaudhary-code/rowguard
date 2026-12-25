@@ -54,3 +54,4 @@
 {"name":"a_category_exceeding_decimal_precision","rule":{"type":"decimal","scale":2,"choices":["3.111"]}}
 {"name":"date_limits_on_plain_text","rule":{"latest":"2025-01-01"}}
 {"name":"nonexistent_window_endpoints","rule":{"type":"date","earliest":"2024-01-01","latest":"2024-02-30"}}
+{"name":"inverted_date_windows","rule":{"type":"date","earliest":"2025-01-01","latest":"2024-12-31"}}
