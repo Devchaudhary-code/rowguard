@@ -17,7 +17,11 @@ def lines(stream):
 def records(stream, delimiter="comma"):
     try:
         reader = csv.reader(lines(stream), delimiter=DELIMITERS[delimiter], strict=True)
-        for row in reader:
+        for index, row in enumerate(reader):
+            if index > 1000000:
+                raise InputError("Too many data records.")
+            if reader.line_num > 2000000:
+                raise InputError("Too many physical lines.")
             if len(row) > 256:
                 raise InputError("Too many fields in a record.")
             yield row
