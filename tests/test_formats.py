@@ -66,3 +66,7 @@ class Formats(unittest.TestCase):
     def test_quarter(self):
         self.assert_format("quarter", ["2026-Q3"],
                            ["2026-Q0","2026-q2","2026-4"])
+
+    def test_time_hm(self):
+        self.assert_format("time_hm", ["00:00","23:59"],
+                           ["24:00","1:00","09:60"])
