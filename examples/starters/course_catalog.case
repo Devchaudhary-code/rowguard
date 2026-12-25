@@ -1,0 +1,7 @@
+{
+  "pass": "code,title,credits\nCS1,Algorithms,5\n",
+  "review": "code,title,credits\nCS1,,5\n",
+  "issues": {
+    "required": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "columns": {
+    "code": {
+      "required": true,
+      "unique": true
+    },
+    "title": {
+      "required": true,
+      "type": "text"
+    },
+    "credits": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}
