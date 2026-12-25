@@ -24,3 +24,4 @@
 {"name":"accept_negative_zero_in_nonnegative_ranges","csv":"value\n\"-0.00\"\n","contract":{"columns":{"value":{"type":"decimal","min":"0"}}}}
 {"name":"validate_leap_days_in_century_years","csv":"value\n\"2000-02-29\"\n","contract":{"columns":{"value":{"type":"date"}}}}
 {"name":"reject_an_invalid_leap_century","csv":"value\n\"2100-02-29\"\n","contract":{"columns":{"value":{"type":"date"}}},"issues":{"type":1},"affected":1}
+{"name":"reject_dates_missing_leading_zeros","csv":"value\n\"2026-2-3\"\n","contract":{"columns":{"value":{"type":"date"}}},"issues":{"type":1},"affected":1}
