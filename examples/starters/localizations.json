@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "key": [
+    "key",
+    "locale"
+  ],
+  "columns": {
+    "key": {
+      "required": true,
+      "format": "slug"
+    },
+    "locale": {
+      "required": true,
+      "format": "language"
+    },
+    "translation": {
+      "required": true,
+      "type": "text"
+    }
+  }
+}

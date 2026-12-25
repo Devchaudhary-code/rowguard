@@ -1,0 +1,7 @@
+{
+  "pass": "key,locale,translation\nhelp,en,Help\n",
+  "review": "key,locale,translation\nhelp,en,Help\nhelp,en,Info\n",
+  "issues": {
+    "duplicate_key": 1
+  }
+}

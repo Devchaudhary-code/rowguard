@@ -44,3 +44,4 @@ from the project root to exercise the catalog.
 | [release_inventory](release_inventory.json) | Incomplete version string |
 | [hardware_inventory](hardware_inventory.json) | Duplicate hardware address |
 | [media_assets](media_assets.json) | Unsupported file suffix spelling |
+| [localizations](localizations.json) | Duplicate locale for the same key |
