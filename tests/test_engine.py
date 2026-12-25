@@ -15,3 +15,9 @@ class Engine(unittest.TestCase):
         self.assertEqual(r.bad_rows, 3)
         self.assertEqual(r.counts, {"width": 2, "formula": 2, "padding": 1})
         self.assertFalse(r.samples)
+
+    def test_volume(self):
+        self.assertEqual(self.check("a,b\n").counts, {"too_few": 1})
+        self.assertFalse(self.check("a,b\n", min_rows=0).counts)
+        self.assertEqual(self.check("a,b\n1,2\n", min_rows=0, max_rows=0).counts,
+                         {"too_many": 1})
