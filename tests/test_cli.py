@@ -36,3 +36,12 @@ class CLI(unittest.TestCase):
             self.assertFalse(run.stdout)
             self.assertNotIn(b"secret", run.stderr)
             self.assertNotIn(b"Traceback", run.stderr)
+
+    def test_roundtrip(self):
+        with tempfile.TemporaryDirectory() as root:
+            contract = str(Path(root) / "rules.json")
+            data = b"date\n2024-01-03\n"
+            self.assertEqual(invoke("infer", "-", "-o", contract, data=data).returncode, 0)
+            run = invoke("check", "-", "-c", contract, data=b"date\nyesterday\n")
+            self.assertEqual(run.returncode, 1)
+            self.assertIn(b"type:", run.stdout)
