@@ -1,2 +1,3 @@
 {"name":"accept_lf_without_final_newline","csv":"a,b\n1,2","contract":null,"rows":1}
 {"name":"keep_crlf_inside_a_quoted_field","csv":"a,b\r\n\"one\r\ntwo\",2\r\n","contract":null,"rows":1}
+{"name":"accept_legacy_cr_records","csv":"a,b\r1,2\r3,4\r","contract":null,"rows":2}
