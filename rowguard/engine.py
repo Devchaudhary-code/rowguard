@@ -14,6 +14,7 @@ def scan(stream, spec=None, delimiter="comma", limit=50):
     if spec:
         compare(names, spec, result)
     rules = [fields.get(name, {}) for name in names]
+    keys = Keys()
     for index, row in enumerate(source, 1):
         result.rows = index
         before = sum(result.counts.values())
@@ -23,6 +24,8 @@ def scan(stream, spec=None, delimiter="comma", limit=50):
             rule = rules[pos - 1] if pos <= len(rules) else {}
             for code in problems(value, rule):
                 result.add(code, index, pos)
+            if rule.get("unique") and keys.repeated(pos, [value]):
+                result.add("duplicate", index, pos)
         result.bad_rows += sum(result.counts.values()) != before
     policy = spec or {}
     if result.rows < policy.get("min_rows", 1):
