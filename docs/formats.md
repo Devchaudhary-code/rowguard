@@ -16,3 +16,4 @@ membership or check digits. Inference never selects a format automatically.
 | country2 | Two uppercase country letters | DE |
 | country3 | Three uppercase country letters | DEU |
 | currency | Three uppercase currency letters | EUR |
+| airport | Three-letter uppercase airport locations | MUC |

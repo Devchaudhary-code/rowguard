@@ -38,3 +38,7 @@ class Formats(unittest.TestCase):
     def test_currency(self):
         self.assert_format("currency", ["EUR","USD"],
                            ["eur","EU","€"])
+
+    def test_airport(self):
+        self.assert_format("airport", ["MUC","DEL"],
+                           ["EDDM","muc","MU2"])
