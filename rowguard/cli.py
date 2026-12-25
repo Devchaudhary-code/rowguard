@@ -1,0 +1,28 @@
+import argparse
+import json
+import sys
+
+from . import __version__
+from .engine import scan
+from .errors import InputError
+from .files import emit, load_contract, source
+from .profile import infer
+from .render import as_json, summary
+from .report import report
+from .source import DELIMITERS
+
+FORMATS = {"text": summary, "json": as_json, "html": report}
+
+
+def parser():
+    root = argparse.ArgumentParser(prog="rowguard", description="Offline CSV quality gate")
+    root.add_argument("--version", action="version", version=__version__)
+    commands = root.add_subparsers(dest="command", required=True)
+    check = commands.add_parser("check", help="inspect a table and return 1 for findings")
+    check.add_argument("-c", "--contract", help="version 1 JSON rules")
+    check.add_argument("-f", "--format", choices=FORMATS, default="text")
+    check.add_argument("--limit", type=int, default=50, help="sample size (0–1000)")
+    check.add_argument("input", help="CSV file or - for stdin")
+    check.add_argument("-d", "--delimiter", choices=DELIMITERS, default="comma")
+    check.add_argument("-o", "--output", help="new file, defaults to stdout")
+    return root
