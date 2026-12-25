@@ -5,3 +5,4 @@
 {"name":"keep_invalid_dates_separate_from_ordering","csv":"a,b\n2026-02-30,2026-01-01\n","contract":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","b"]]},"issues":{"type":1},"affected":1}
 {"name":"skip_absent_comparison_columns","csv":"a\n2026-01-01\n","contract":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","b"]]},"issues":{"missing":1}}
 {"name":"skip_truncated_right_operands","csv":"a,b\n100\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]},"issues":{"width":1},"affected":1}
+{"name":"compare_two_digit_numbers_numerically","csv":"a,b\n9,10.01\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]}}
