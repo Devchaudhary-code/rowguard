@@ -1,0 +1,7 @@
+{
+  "pass": "sensor,day,time,humidity\nS,2026-10-01,09:00:00,54.3\n",
+  "review": "sensor,day,time,humidity\nS,2026-10-01,09:00:00,101\n",
+  "issues": {
+    "above_max": 1
+  }
+}

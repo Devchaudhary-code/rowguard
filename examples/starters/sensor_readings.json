@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "key": [
+    "sensor",
+    "day",
+    "time"
+  ],
+  "columns": {
+    "sensor": {
+      "required": true,
+      "format": "sku"
+    },
+    "day": {
+      "required": true,
+      "type": "date"
+    },
+    "time": {
+      "required": true,
+      "format": "time_hms"
+    },
+    "humidity": {
+      "required": true,
+      "type": "decimal",
+      "min": "0",
+      "max": "100"
+    }
+  }
+}
