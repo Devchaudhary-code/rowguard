@@ -38,3 +38,4 @@
 {"name":"empty_choice_lists","rule":{"choices":[]}}
 {"name":"nonstring_categories","rule":{"choices":[false]}}
 {"name":"blank_categories","rule":{"choices":[""]}}
+{"name":"padded_categories","rule":{"choices":[" EUR"]}}
