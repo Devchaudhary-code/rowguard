@@ -5,3 +5,4 @@
 {"name":"distinguish_blank_records_from_empty_quoted_cells","csv":"a\n\n\"\"\n","contract":null,"issues":{"width":1},"affected":1,"rows":2}
 {"name":"count_trailing_empty_cells","csv":"a,b\nx,\n","contract":null,"rows":1}
 {"name":"reject_an_unterminated_multiline_cell","csv":"a\n\"x\ny\n","invalid":true}
+{"name":"reject_a_suffix_after_a_closing_quote","csv":"a\n\"x\"trailing\n","invalid":true}
