@@ -42,3 +42,4 @@
 {"name":"choice_lists_containing_null_bytes","rule":{"choices":["hi\u0000"]}}
 {"name":"negative_field_lengths","rule":{"max_length":-1}}
 {"name":"field_lengths_above_parser_capacity","rule":{"max_length":131073}}
+{"name":"string_lengths","rule":{"max_length":"5"}}
