@@ -32,8 +32,10 @@ python -m rowguard infer export.csv -o private-rules.json
 python -m rowguard check next.csv -c private-rules.json -f json --limit 0
 ```
 
-Review inferred rules before trusting them. The draft includes column names.
-Keep sensitive rules outside version control. Without a contract the checks
+**Require a header before inference.** Rowguard copies the first record into
+the draft as column names. A headerless export can expose private values.
+Provide at least one data record after the header, review inferred rules and
+keep sensitive rules outside version control. Without a contract the checks
 cover structure, padding, NUL characters and possible formulas. Supply rules
 for required values, types, categories, uniqueness, keys and control totals.
 
@@ -45,7 +47,13 @@ python -m rowguard check examples/settlement.csv -d semicolon -c examples/settle
 ```
 
 Use `-` as the input for stdin. Delimiters are comma (default), semicolon, tab
-and pipe. Files must be UTF-8. Output formats are text, json and html.
+and pipe. **Match the delimiter to the source** for both commands. There is no
+auto-detection. The wrong delimiter can turn an entire row into one valid
+field, hiding issues in later columns. For automation, always supply a reviewed
+contract specifying the expected columns. Specify each option once and spell
+out long options fully.
+
+Files must be UTF-8. Output formats are text, json and html.
 The first 50 findings are shown by default. Change the limit to 0–1000.
 All findings still count.
 

@@ -34,9 +34,12 @@ def infer(stream, delimiter="comma"):
     if result.counts:
         raise InputError("Fix header issues before inference.")
     candidates = {name: Candidate() for name in names}
-    for row in rows:
+    count = 0
+    for count, row in enumerate(rows, 1):
         if len(row) != len(names):
             raise InputError("Fix inconsistent row widths before inference.")
         for candidate, value in zip(candidates.values(), row):
             candidate.observe(value)
+    if not count:
+        raise InputError("Inference needs at least one data record after the header.")
     return {"version": 1, "columns": {k: v.rule() for k, v in candidates.items()}}

@@ -4,6 +4,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from rowguard.cli import main
 
 
 def invoke(*args, data=b""):
@@ -12,6 +15,32 @@ def invoke(*args, data=b""):
 
 
 class CLI(unittest.TestCase):
+    def test_ambiguous_options(self):
+        for flags in (("-c", "secret.json", "--contract", "examples/orders.json"),
+                      ("-d", "tab", "--delimiter=comma"), ("-fjson", "-ftext"),
+                      ("--limit", "0", "--limit", "1"), ("--lim", "1"),
+                      ("-o", "secret", "--output", "secret2"), ("--secret",)):
+            with self.subTest(flags=flags), tempfile.TemporaryDirectory() as tmp:
+                # Direct any possible output into the test directory.
+                args = [str(Path(tmp) / s) if s in ("secret", "secret2") else s for s in flags]
+                run = invoke("check", "examples/orders.csv", *args)
+                self.assertEqual(run.returncode, 2)
+                self.assertNotIn(b"secret", run.stderr)
+                self.assertFalse(run.stdout)
+                self.assertFalse(list(Path(tmp).iterdir()))
+
+    def test_invalid_options_before_open(self):
+        with patch("rowguard.cli.source") as source, patch("sys.stderr"):
+            for args in (("--limit", "-1"), ("-c", "missing-contract.json")):
+                self.assertEqual(main(["check", "-", *args]), 2)
+                source.assert_not_called()
+
+    def test_stdout_failure(self):
+        with patch("sys.stdout") as stdout, patch("sys.stderr"):
+            stdout.buffer.flush.side_effect = BrokenPipeError()
+            self.assertEqual(main(["check", "examples/orders.csv"]), 2)
+            stdout.buffer.close.assert_called_once()
+
     def test_examples(self):
         for file, status in (("orders", 0), ("review", 1)):
             run = invoke("check", f"examples/{file}.csv", "-c", "examples/orders.json",

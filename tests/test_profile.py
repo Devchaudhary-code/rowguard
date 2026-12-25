@@ -18,3 +18,7 @@ class Inference(unittest.TestCase):
         for data in ("a,a\n", "=a\n", "a,b\n1", ""):
             with self.assertRaises(InputError):
                 infer(io.StringIO(data))
+
+    def test_header_only(self):
+        with self.assertRaisesRegex(InputError, "data record"):
+            infer(io.StringIO("sku,price\n"))
