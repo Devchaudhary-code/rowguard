@@ -1,1 +1,2 @@
 {"name":"reject_whitespace_in_required_fields","csv":"value\n\"   \"\n","contract":{"columns":{"value":{"required":true}}},"issues":{"padding":1,"required":1},"affected":1}
+{"name":"accept_blank_optional_dates","csv":"value\n\"\"\n","contract":{"columns":{"value":{"type":"date"}}}}
