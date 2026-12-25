@@ -48,3 +48,4 @@
 {"name":"conflicting_length_limits","rule":{"min_length":8,"max_length":3}}
 {"name":"boolean_minimum_lengths","rule":{"min_length":true}}
 {"name":"a_category_shorter_than_the_minimum","rule":{"min_length":3,"choices":["AB"]}}
+{"name":"negative_scale","rule":{"type":"decimal","scale":-1}}
