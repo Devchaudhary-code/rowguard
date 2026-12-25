@@ -13,4 +13,10 @@ def summary(result):
              f"{result.bad_rows} affected | {result.columns} columns"]
     for code, count in data["counts"].items():
         lines.append(f"{code}: {count}  {ADVICE[code]}")
+    for issue in result.samples:
+        lines.append("record {record} / column {column} / {code}".format(**issue))
+    if data["omitted"]:
+        lines.append(f"{data['omitted']} further findings omitted")
+    if result.counts:
+        lines.append("0 = header/table or no specific column")
     return "\n".join(lines) + "\n"
