@@ -12,3 +12,4 @@
 {"name":"reject_decimal_spelling_for_whole_numbers","csv":"value\n\"2.0\"\n","contract":{"columns":{"value":{"type":"integer"}}},"issues":{"type":1},"affected":1}
 {"name":"reject_localized_decimal_punctuation","csv":"value\n\"3,45\"\n","contract":{"columns":{"value":{"type":"decimal"}}},"issues":{"type":1},"affected":1}
 {"name":"reject_scientific_notation","csv":"value\n\"1e4\"\n","contract":{"columns":{"value":{"type":"decimal"}}},"issues":{"type":1},"affected":1}
+{"name":"reject_nonfinite_amounts","csv":"value\n\"NaN\"\n","contract":{"columns":{"value":{"type":"decimal"}}},"issues":{"type":1},"affected":1}
