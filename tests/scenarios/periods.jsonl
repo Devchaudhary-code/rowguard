@@ -1,1 +1,2 @@
 {"name":"include_opening_day","csv":"value\n\"2024-01-01\"\n","contract":{"columns":{"value":{"type":"date","earliest":"2024-01-01","latest":"2024-12-31"}}}}
+{"name":"include_closing_day","csv":"value\n\"2024-12-31\"\n","contract":{"columns":{"value":{"type":"date","earliest":"2024-01-01","latest":"2024-12-31"}}}}
