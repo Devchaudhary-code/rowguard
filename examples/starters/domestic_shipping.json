@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "columns": {
+    "label": {
+      "required": true,
+      "unique": true
+    },
+    "postal": {
+      "required": true,
+      "format": "postal_de"
+    },
+    "city": {
+      "required": true,
+      "type": "text"
+    }
+  }
+}

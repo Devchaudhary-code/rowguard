@@ -1,0 +1,7 @@
+{
+  "pass": "label,postal,city\nL1,01067,Dresden\n",
+  "review": "label,postal,city\nL1,1067,Dresden\n",
+  "issues": {
+    "format": 1
+  }
+}
