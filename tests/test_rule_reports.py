@@ -32,3 +32,12 @@ class RuleReports(unittest.TestCase):
                 self.assertNotIn("2.555", text)
                 for code in expected:
                     self.assertIn(code, text)
+
+    def test_reordered(self):
+        spec = compile_contract({
+            "version": 1,
+            "columns": {"low": {"type": "integer"}, "high": {"type": "integer"}},
+            "less_equal": [["low", "high"]],
+        })
+        result = scan(io.StringIO("high,low\n1,2\n"), spec)
+        self.assertEqual(result.samples, [{"record": 1, "column": 1, "code": "comparison"}])
