@@ -1,0 +1,7 @@
+{
+  "pass": "sku,currency,price\nAX-1,EUR,1.99\n",
+  "review": "sku,currency,price\nAX-1,EUR,1.999\n",
+  "issues": {
+    "scale": 1
+  }
+}
