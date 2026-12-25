@@ -6,6 +6,10 @@ from .types import valid
 def problems(value, rule):
     if formula(value):
         yield "formula"
+    if "\x00" in value:
+        yield "nul"
+    if value.strip() != value:
+        yield "padding"
     if not value.strip():
         if rule.get("required"):
             yield "required"
