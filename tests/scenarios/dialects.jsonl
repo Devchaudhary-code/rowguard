@@ -2,3 +2,4 @@
 {"name":"keep_crlf_inside_a_quoted_field","csv":"a,b\r\n\"one\r\ntwo\",2\r\n","contract":null,"rows":1}
 {"name":"accept_legacy_cr_records","csv":"a,b\r1,2\r3,4\r","contract":null,"rows":2}
 {"name":"preserve_escaped_double_quotes","csv":"a\n\"a\"\"b\"\n","contract":{"columns":{"a":{"choices":["a\"b"]}}}}
+{"name":"distinguish_blank_records_from_empty_quoted_cells","csv":"a\n\n\"\"\n","contract":null,"issues":{"width":1},"affected":1,"rows":2}
