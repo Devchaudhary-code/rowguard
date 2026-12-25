@@ -9,6 +9,7 @@ and [settlement](../examples/settlement.json). Unknown keys are errors.
 | columns | Required mapping of 1–256 exact header names to rule objects |
 | ordered | Boolean, default false. Enforce JSON insertion order when true |
 | min_rows / max_rows | Inclusive integers, defaults 1 and 1000000 |
+| less_equal | Up to 32 ordered pairs such as `[["start","end"]]`. The first value must be at most the second. Use two dates or two numeric fields. Blank, absent or invalid operands skip the comparison. Findings identify the right field. |
 | key | 1–16 distinct column names forming a nonblank unique tuple |
 
 Every declared column must exist. Extra columns fail. Names are case-sensitive,
