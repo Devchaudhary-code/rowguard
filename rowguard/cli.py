@@ -35,11 +35,13 @@ def execute(args):
         if args.command == "infer":
             spec = infer(stream, args.delimiter)
             payload = json.dumps(spec, indent=2) + "\n"
+            if len(payload) > 262144:
+                raise InputError("Inferred contract exceeds 256 KiB.")
             status = 0
         else:
             if not 0 <= args.limit <= 1000:
                 raise InputError("Sample limit must be between 0 and 1000.")
-            spec = load_contract(args.contract) if args.contract else None
+            spec = load_contract(args.contract) if args.contract is not None else None
             result = scan(stream, spec, args.delimiter, args.limit)
             payload = FORMATS[args.format](result)
             status = int(bool(result.counts))
