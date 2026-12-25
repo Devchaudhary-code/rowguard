@@ -1,0 +1,7 @@
+{
+  "pass": "supplier_id,email,country\n01,team@example.org,DE\n",
+  "review": "supplier_id,email,country\n01,team@local,DE\n",
+  "issues": {
+    "type": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "columns": {
+    "supplier_id": {
+      "required": true,
+      "unique": true
+    },
+    "email": {
+      "required": true,
+      "type": "email"
+    },
+    "country": {
+      "required": true,
+      "format": "country2"
+    }
+  }
+}
