@@ -11,3 +11,4 @@
 {"name":"count_two_collisions_in_the_same_record","csv":"a,b\n1,2\n1,2\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}}},"issues":{"duplicate":2},"affected":1}
 {"name":"distinguish_decimal_strings_when_matching_keys","csv":"a,b\n1.0,2\n1.00,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
 {"name":"count_both_column_and_composite_violations","csv":"a,b\nx,y\nx,y\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}},"key":["a","b"]},"issues":{"duplicate":2,"duplicate_key":1},"affected":1}
+{"name":"skip_unresolved_composite_key_columns","csv":"a\n1\n1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"missing":1}}
