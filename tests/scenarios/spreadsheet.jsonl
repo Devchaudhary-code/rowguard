@@ -4,3 +4,4 @@
 {"name":"inspect_after_zero_width_formatting","csv":"value\n\"​=1\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
 {"name":"inspect_after_an_embedded_byte_order_mark","csv":"value\n\"﻿@x\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
 {"name":"catch_compatibility_variants_of_equals","csv":"value\n\"＝2\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
+{"name":"flag_expression_shaped_negatives","csv":"value\n\"-1+2\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
