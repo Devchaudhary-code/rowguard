@@ -45,3 +45,4 @@
 {"name":"string_lengths","rule":{"max_length":"5"}}
 {"name":"an_object_as_a_format_name","rule":{"format":{}}}
 {"name":"incompatible_named_choices","rule":{"format":"digits","choices":["007","x"]}}
+{"name":"conflicting_length_limits","rule":{"min_length":8,"max_length":3}}
