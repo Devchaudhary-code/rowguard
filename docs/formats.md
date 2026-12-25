@@ -23,3 +23,4 @@ membership or check digits. Inference never selects a format automatically.
 | hex_color | Six-digit RGB colors | #123AbC |
 | month | Year and month periods | 2026-01 |
 | quarter | Quarterly reporting periods | 2026-Q3 |
+| time_hm | 24-hour times to minutes | 00:00 |
