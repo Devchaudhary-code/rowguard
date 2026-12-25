@@ -21,7 +21,9 @@ def compare(names, spec, result):
     for pos, name in enumerate(names, 1):
         if name not in fields:
             result.add("unexpected", 0, pos)
-    for name in fields.keys() - set(names):
-        result.add("missing")
+    present = set(names)
+    for pos, name in enumerate(fields, 1):
+        if name not in present:
+            result.add("missing", contract_column=pos)
     if spec.get("ordered") and list(fields) != names:
         result.add("order")

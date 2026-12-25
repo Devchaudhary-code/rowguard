@@ -14,7 +14,10 @@ def summary(result):
     for code, count in data["counts"].items():
         lines.append(f"{code}: {count}  {ADVICE[code]}")
     for issue in result.samples:
-        lines.append("record {record} / column {column} / {code}".format(**issue))
+        if "contract_column" in issue:
+            lines.append("header / contract column {contract_column} / {code}".format(**issue))
+        else:
+            lines.append("record {record} / column {column} / {code}".format(**issue))
     if data["omitted"]:
         lines.append(f"{data['omitted']} further findings omitted")
     if result.counts:
