@@ -17,3 +17,4 @@ membership or check digits. Inference never selects a format automatically.
 | country3 | Three uppercase country letters | DEU |
 | currency | Three uppercase currency letters | EUR |
 | airport | Three-letter uppercase airport locations | MUC |
+| sku | Stock codes up to 64 characters | AC-123.x |
