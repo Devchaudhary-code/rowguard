@@ -1,0 +1,19 @@
+import unittest
+
+from rowguard.contract import compile_contract
+from rowguard.errors import InputError
+
+
+class Contract(unittest.TestCase):
+    def test_bad_rules(self):
+        for rule in ({"reqired": True}, {"type": "money"}, {"unique": 1},
+                     {"max_length": True}, {"choices": ["a", "a"]},
+                     {"type": "decimal", "min": "2", "max": "1"}, {"min": 3}):
+            with self.subTest(rule=rule), self.assertRaises(InputError):
+                compile_contract({"version": 1, "columns": {"x": rule}})
+
+    def test_bad_tables(self):
+        for patch in ({"version": True}, {"columns": {}}, {"min_rows": -1},
+                      {"columns": {" ": {}}}, {"extra": 0}, {"ordered": 1}):
+            with self.assertRaises(InputError):
+                compile_contract({"version": 1, "columns": {"x": {}}, **patch})
