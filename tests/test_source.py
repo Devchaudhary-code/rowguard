@@ -15,3 +15,8 @@ class Source(unittest.TestCase):
         for data in ('"open', "," * 256, "a" * 131073, "a" * 262145):
             with self.assertRaises(InputError):
                 list(records(io.StringIO(data)))
+
+    def test_multiline_limit(self):
+        field = '"' + ("a" * 60000 + "\n") * 2 + '"'
+        with self.assertRaisesRegex(InputError, "Record exceeds"):
+            list(records(io.StringIO(",".join([field] * 10))))
