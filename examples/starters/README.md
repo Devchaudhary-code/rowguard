@@ -16,3 +16,4 @@ from the project root to exercise the catalog.
 | [price_list](price_list.json) | Fractional cents in a two-decimal price |
 | [discounts](discounts.json) | Discount beyond 100 percent |
 | [fulfilment](fulfilment.json) | Shipment predates order |
+| [returns](returns.json) | Returned units exceed shipped units |

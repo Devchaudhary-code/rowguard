@@ -1,0 +1,7 @@
+{
+  "pass": "ref,returned,shipped\nR1,1,3\n",
+  "review": "ref,returned,shipped\nR1,4,3\n",
+  "issues": {
+    "comparison": 1
+  }
+}

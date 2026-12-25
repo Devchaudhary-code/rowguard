@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "returned",
+      "shipped"
+    ]
+  ],
+  "columns": {
+    "ref": {
+      "required": true,
+      "unique": true
+    },
+    "returned": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "shipped": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}
