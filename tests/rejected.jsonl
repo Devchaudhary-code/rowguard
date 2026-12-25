@@ -39,3 +39,4 @@
 {"name":"nonstring_categories","rule":{"choices":[false]}}
 {"name":"blank_categories","rule":{"choices":[""]}}
 {"name":"padded_categories","rule":{"choices":[" EUR"]}}
+{"name":"choice_lists_containing_null_bytes","rule":{"choices":["hi\u0000"]}}
