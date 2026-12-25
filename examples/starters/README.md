@@ -28,3 +28,4 @@ from the project root to exercise the catalog.
 | [odometer](odometer.json) | Odometer reading decreases |
 | [invoices](invoices.json) | Due date precedes billing date |
 | [payment_allocations](payment_allocations.json) | Payment exceeds outstanding balance |
+| [ledger_entries](ledger_entries.json) | Unsupported transaction direction |

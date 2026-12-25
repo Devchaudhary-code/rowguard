@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "columns": {
+    "entry": {
+      "required": true,
+      "unique": true
+    },
+    "direction": {
+      "required": true,
+      "choices": [
+        "debit",
+        "credit"
+      ]
+    },
+    "amount": {
+      "required": true,
+      "type": "decimal",
+      "scale": 2,
+      "min": "0"
+    }
+  }
+}
