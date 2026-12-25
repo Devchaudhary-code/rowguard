@@ -1,0 +1,7 @@
+{
+  "pass": "order_id,ordered,shipped\nA,2026-03-01,2026-03-02\n",
+  "review": "order_id,ordered,shipped\nA,2026-03-03,2026-03-02\n",
+  "issues": {
+    "comparison": 1
+  }
+}
