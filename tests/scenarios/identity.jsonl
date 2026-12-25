@@ -1,1 +1,2 @@
 {"name":"allow_multiple_line_items_per_order","csv":"a,b\n01,1\n01,2\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]}}
+{"name":"report_a_nonadjacent_repeated_pair","csv":"a,b\n01,1\n01,2\n01,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"duplicate_key":1},"affected":1}
