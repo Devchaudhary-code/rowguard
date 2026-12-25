@@ -7,3 +7,4 @@
 {"name":"skip_truncated_right_operands","csv":"a,b\n100\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]},"issues":{"width":1},"affected":1}
 {"name":"compare_two_digit_numbers_numerically","csv":"a,b\n9,10.01\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]}}
 {"name":"compare_cents_beyond_binary_float_precision","csv":"a,b\n9007199254740993,9007199254740992.99\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]},"issues":{"comparison":1},"affected":1}
+{"name":"keep_negative_amounts_in_order","csv":"a,b\n-2,-3.00\n","contract":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]},"issues":{"comparison":1},"affected":1}
