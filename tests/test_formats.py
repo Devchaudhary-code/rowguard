@@ -22,3 +22,7 @@ class Formats(unittest.TestCase):
     def test_zip_us(self):
         self.assert_format("zip_us", ["02108","90210-1234"],
                            ["902101234","123","12345-12"])
+
+    def test_postal_ca(self):
+        self.assert_format("postal_ca", ["K1A 0B1"],
+                           ["K1A0B1","D1A 1A1","k1a 0b1"])
