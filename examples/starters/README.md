@@ -25,3 +25,4 @@ from the project root to exercise the catalog.
 | [freight_bookings](freight_bookings.json) | Invalid container category |
 | [flight_schedule](flight_schedule.json) | Invalid local departure minute |
 | [fleet_register](fleet_register.json) | Ambiguous letter in a VIN |
+| [odometer](odometer.json) | Odometer reading decreases |

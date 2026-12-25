@@ -1,0 +1,7 @@
+{
+  "pass": "vehicle,start_km,end_km\nV1,300,380\n",
+  "review": "vehicle,start_km,end_km\nV1,300,280\n",
+  "issues": {
+    "comparison": 1
+  }
+}
