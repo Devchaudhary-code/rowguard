@@ -58,3 +58,7 @@ class Formats(unittest.TestCase):
     def test_hex_color(self):
         self.assert_format("hex_color", ["#123AbC"],
                            ["#abc","123456","#gg0000"])
+
+    def test_month(self):
+        self.assert_format("month", ["2026-01","2026-12"],
+                           ["2026-13","2026-00","26-02"])
