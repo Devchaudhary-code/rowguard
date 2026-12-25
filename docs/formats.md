@@ -20,3 +20,4 @@ membership or check digits. Inference never selects a format automatically.
 | sku | Stock codes up to 64 characters | AC-123.x |
 | slug | Lowercase hyphenated slugs | new-item-2 |
 | uuid | Hyphenated UUID strings | 123e4567-e89b-12d3-a456-426614174000 |
+| hex_color | Six-digit RGB colors | #123AbC |
