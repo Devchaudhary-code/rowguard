@@ -52,3 +52,4 @@
 {"name":"fractional_scale_settings","rule":{"type":"decimal","scale":1.5}}
 {"name":"scale_on_text_fields","rule":{"scale":2}}
 {"name":"a_category_exceeding_decimal_precision","rule":{"type":"decimal","scale":2,"choices":["3.111"]}}
+{"name":"date_limits_on_plain_text","rule":{"latest":"2025-01-01"}}
