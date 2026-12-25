@@ -21,3 +21,4 @@
 {"name":"flag_embedded_nul_in_a_label","csv":"a\u0000x,b\n1,2\n","issues":{"header":1}}
 {"name":"reject_a_multiline_column_label","csv":"\"a\nb\",c\n1,2\n","issues":{"header":1}}
 {"name":"diagnose_drift_and_ordering_together","csv":"b,c\n1,2\n","contract":{"columns":{"a":{},"b":{}},"ordered":true},"issues":{"order":1,"unexpected":1,"missing":1}}
+{"name":"avoid_counting_metadata_issues_as_bad_records","csv":"a,a\n1,2\n","contract":{"columns":{"a":{},"b":{}}},"issues":{"duplicate_header":1,"missing":1}}
