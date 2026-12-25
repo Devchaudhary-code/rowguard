@@ -62,3 +62,4 @@
 {"name":"repeated_comparison_pairs","table":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":[["a","b"],["a","b"]]}}
 {"name":"mixed_date_and_price_comparisons","table":{"columns":{"a":{"type":"date"},"b":{"type":"decimal"}},"less_equal":[["a","b"]]}}
 {"name":"lexical_text_comparisons","table":{"columns":{"a":{},"b":{}},"less_equal":[["a","b"]]}}
+{"name":"a_string_in_place_of_a_pair","table":{"columns":{"a":{"type":"integer"},"b":{"type":"decimal"}},"less_equal":["ab"]}}
