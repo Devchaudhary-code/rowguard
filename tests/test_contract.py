@@ -31,3 +31,12 @@ class Contract(unittest.TestCase):
                      {"format": "digits", "choices": ["1A"]}):
             with self.subTest(rule=rule), self.assertRaises(InputError):
                 compile_contract({"version": 1, "columns": {"code": rule}})
+
+    def test_comparison_budget(self):
+        names = [f"field{i}" for i in range(34)]
+        spec = {"version": 1, "columns": {k: {"type": "date"} for k in names},
+                "less_equal": [[names[0], k] for k in names[1:]]}
+        with self.assertRaises(InputError):
+            compile_contract(spec)
+        spec["less_equal"].pop()
+        self.assertEqual(len(compile_contract(spec)["less_equal"]), 32)
