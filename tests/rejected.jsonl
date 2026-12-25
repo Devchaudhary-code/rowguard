@@ -21,3 +21,4 @@
 {"name":"row_counts_beyond_the_scanner_limit","table":{"max_rows":1000001}}
 {"name":"fractional_minimum_rows","table":{"min_rows":1.5}}
 {"name":"boolean_maximum_rows","table":{"max_rows":true}}
+{"name":"a_string_order_switch","table":{"ordered":"yes"}}
