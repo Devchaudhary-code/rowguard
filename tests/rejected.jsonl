@@ -46,3 +46,4 @@
 {"name":"an_object_as_a_format_name","rule":{"format":{}}}
 {"name":"incompatible_named_choices","rule":{"format":"digits","choices":["007","x"]}}
 {"name":"conflicting_length_limits","rule":{"min_length":8,"max_length":3}}
+{"name":"boolean_minimum_lengths","rule":{"min_length":true}}
