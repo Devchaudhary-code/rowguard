@@ -1,0 +1,1 @@
+{"name":"accept_lf_without_final_newline","csv":"a,b\n1,2","contract":null,"rows":1}
