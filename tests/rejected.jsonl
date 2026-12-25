@@ -14,3 +14,4 @@
 {"name":"null_field_definitions","table":{"columns":{"sku":null}}}
 {"name":"empty_field_labels","table":{"columns":{"":{}}}}
 {"name":"padded_field_labels","table":{"columns":{" id":{}}}}
+{"name":"control_characters_in_labels","table":{"columns":{"a\nb":{}}}}
