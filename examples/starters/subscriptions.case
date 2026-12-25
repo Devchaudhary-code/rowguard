@@ -1,0 +1,7 @@
+{
+  "pass": "subscription,activation,expiry,renew\nS1,2025-01-01,2026-01-01,true\n",
+  "review": "subscription,activation,expiry,renew\nS1,2025-01-01,2024-01-01,true\n",
+  "issues": {
+    "comparison": 1
+  }
+}
