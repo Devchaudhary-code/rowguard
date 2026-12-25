@@ -53,3 +53,9 @@ class CLI(unittest.TestCase):
             run = invoke("check", str(file), "-o", str(file))
             self.assertEqual(run.returncode, 2)
             self.assertEqual(file.read_bytes(), b"a\n1\n")
+
+    def test_html(self):
+        run = invoke("check", "-", "-f", "html", "--limit", "0", data=b"a\n@private\n")
+        self.assertEqual(run.returncode, 1)
+        self.assertIn(b"1 additional findings omitted", run.stdout)
+        self.assertNotIn(b"private", run.stdout)
