@@ -19,3 +19,24 @@ class Candidate:
     def rule(self):
         return {"type": self.kinds[0] if self.present else "text",
                 "required": bool(self.present and not self.empty)}
+
+
+def infer(stream, delimiter="comma"):
+    from .errors import InputError
+    from .headers import check_header
+    from .results import Result
+    from .source import records
+
+    rows = records(stream, delimiter)
+    names = next(rows, [])
+    result = Result()
+    check_header(names, result)
+    if result.counts:
+        raise InputError("Fix header issues before inference.")
+    candidates = {name: Candidate() for name in names}
+    for row in rows:
+        if len(row) != len(names):
+            raise InputError("Fix inconsistent row widths before inference.")
+        for candidate, value in zip(candidates.values(), row):
+            candidate.observe(value)
+    return {"version": 1, "columns": {k: v.rule() for k, v in candidates.items()}}
