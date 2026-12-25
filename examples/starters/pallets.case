@@ -1,0 +1,7 @@
+{
+  "pass": "pallet,gtin,cartons\nP1,00012345678905,4\n",
+  "review": "pallet,gtin,cartons\nP1,12345678905,4\n",
+  "issues": {
+    "format": 1
+  }
+}

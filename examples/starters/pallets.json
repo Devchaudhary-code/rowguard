@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "columns": {
+    "pallet": {
+      "required": true,
+      "unique": true
+    },
+    "gtin": {
+      "required": true,
+      "format": "gtin14"
+    },
+    "cartons": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}
