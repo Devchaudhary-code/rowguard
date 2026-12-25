@@ -78,3 +78,7 @@ class Formats(unittest.TestCase):
     def test_ean13(self):
         self.assert_format("ean13", ["4006381333931"],
                            ["000000000000","A006381333931"])
+
+    def test_upc_a(self):
+        self.assert_format("upc_a", ["036000291452"],
+                           ["03600029145","0360002914520"])
