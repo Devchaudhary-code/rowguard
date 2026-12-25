@@ -1,1 +1,2 @@
 {"name":"flag_a_leading_equals_sign","csv":"value\n\"=1+1\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1},"affected":1}
+{"name":"flag_leading_tabs_before_plain_numbers","csv":"value\n\"\t42\"\n","contract":{"columns":{"value":{}}},"issues":{"formula":1,"padding":1},"affected":1}
