@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "damaged",
+      "received"
+    ]
+  ],
+  "columns": {
+    "receipt": {
+      "required": true,
+      "unique": true
+    },
+    "damaged": {
+      "required": true,
+      "type": "integer",
+      "min": "0"
+    },
+    "received": {
+      "required": true,
+      "type": "integer",
+      "min": "1"
+    }
+  }
+}
