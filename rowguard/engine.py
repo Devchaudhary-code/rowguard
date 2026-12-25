@@ -1,6 +1,7 @@
 from .fields import problems
 from .headers import check_header, compare
 from .keys import Keys
+from .relations import resolve, violations
 from .results import Result
 from .source import records
 from .totals import Totals
@@ -16,6 +17,7 @@ def scan(stream, spec=None, delimiter="comma", limit=50):
         compare(names, spec, result)
     rules = [fields.get(name, {}) for name in names]
     totals = Totals(rules)
+    pairs = resolve(names, spec or {})
     keys = Keys()
     key = (spec or {}).get("key", [])
     positions = [names.index(name) for name in key if name in names]
@@ -38,6 +40,9 @@ def scan(stream, spec=None, delimiter="comma", limit=50):
                 result.add("blank_key", index)
             elif keys.repeated(0, parts):
                 result.add("duplicate_key", index)
+        if pairs:
+            for column in violations(row, pairs):
+                result.add("comparison", index, column)
         result.bad_rows += sum(result.counts.values()) != before
     for pos in totals.mismatches():
         result.add("total", 0, pos)
