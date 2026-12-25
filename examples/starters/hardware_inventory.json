@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "columns": {
+    "device": {
+      "required": true,
+      "unique": true
+    },
+    "address": {
+      "required": true,
+      "format": "mac",
+      "unique": true
+    }
+  }
+}

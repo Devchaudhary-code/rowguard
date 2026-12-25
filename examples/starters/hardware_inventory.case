@@ -1,0 +1,7 @@
+{
+  "pass": "device,address\nD1,02:00:00:00:00:01\n",
+  "review": "device,address\nD1,02:00:00:00:00:01\nD2,02:00:00:00:00:01\n",
+  "issues": {
+    "duplicate": 1
+  }
+}

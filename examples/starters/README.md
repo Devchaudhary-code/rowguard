@@ -42,3 +42,4 @@ from the project root to exercise the catalog.
 | [event_capacity](event_capacity.json) | Oversubscribed event |
 | [support_queue](support_queue.json) | Unsupported priority |
 | [release_inventory](release_inventory.json) | Incomplete version string |
+| [hardware_inventory](hardware_inventory.json) | Duplicate hardware address |
