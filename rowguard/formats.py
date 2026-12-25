@@ -22,6 +22,7 @@ PATTERNS = {
     "upc_a": r"[0-9]{12}",
     "gtin14": r"[0-9]{14}",
     "container": r"[A-Z]{3}[UJZ][0-9]{7}",
+    "vin": r"[A-HJ-NPR-Z0-9]{17}",
 }
 
 

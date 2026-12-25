@@ -90,3 +90,7 @@ class Formats(unittest.TestCase):
     def test_container(self):
         self.assert_format("container", ["ABCU1234567"],
                            ["ABCA1234567","ABCU123456"])
+
+    def test_vin(self):
+        self.assert_format("vin", ["1HGCM82633A004352"],
+                           ["1IGCM82633A004352","VIN"])
