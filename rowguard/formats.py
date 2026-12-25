@@ -23,6 +23,7 @@ PATTERNS = {
     "gtin14": r"[0-9]{14}",
     "container": r"[A-Z]{3}[UJZ][0-9]{7}",
     "vin": r"[A-HJ-NPR-Z0-9]{17}",
+    "language": r"[a-z]{2}(?:-[A-Z]{2})?",
 }
 
 
