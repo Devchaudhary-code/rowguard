@@ -8,3 +8,4 @@
 {"name":"count_padding_and_missing_identity_together","csv":"a,b\n ,1\n","contract":{"columns":{"a":{},"b":{}},"key":["a","b"]},"issues":{"blank_key":1,"padding":1},"affected":1}
 {"name":"keep_independent_unique_sets_per_column","csv":"a,b\nA,B\nB,A\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}}}}
 {"name":"ignore_empty_values_for_optional_uniqueness","csv":"a,b\n,x\n,y\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}}}}
+{"name":"count_two_collisions_in_the_same_record","csv":"a,b\n1,2\n1,2\n","contract":{"columns":{"a":{"unique":true},"b":{"unique":true}}},"issues":{"duplicate":2},"affected":1}
