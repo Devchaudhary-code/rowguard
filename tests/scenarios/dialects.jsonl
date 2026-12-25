@@ -10,3 +10,4 @@
 {"name":"treat_quoted_newlines_as_one_data_record","csv":"a\n\"one\ntwo\"\nthree\n","contract":null,"rows":2}
 {"name":"retain_tabs_within_quoted_tsv_values","csv":"x\ty\n\"a\tb\"\tc\n","contract":null,"delimiter":"tab","rows":1}
 {"name":"keep_decimal_commas_as_text_in_semicolon_files","csv":"sku;price\n007;1,20\n","contract":null,"delimiter":"semicolon"}
+{"name":"read_escaped_pipes_in_quoted_descriptions","csv":"id|note\n1|\"A|B\"\n","contract":null,"delimiter":"pipe"}
