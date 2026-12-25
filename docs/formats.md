@@ -10,3 +10,4 @@ membership or check digits. Inference never selects a format automatically.
 | Name | Accepted shape | Example |
 | --- | --- | --- |
 | digits | One or more ASCII digits | 007 |
+| postal_de | Five-digit German postal codes | 01067 |
