@@ -62,3 +62,7 @@ class Formats(unittest.TestCase):
     def test_month(self):
         self.assert_format("month", ["2026-01","2026-12"],
                            ["2026-13","2026-00","26-02"])
+
+    def test_quarter(self):
+        self.assert_format("quarter", ["2026-Q3"],
+                           ["2026-Q0","2026-q2","2026-4"])
