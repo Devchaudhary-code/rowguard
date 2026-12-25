@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "columns": {
+    "asset": {
+      "required": true,
+      "unique": true
+    },
+    "vin": {
+      "required": true,
+      "format": "vin",
+      "unique": true
+    },
+    "active": {
+      "required": true,
+      "type": "boolean"
+    }
+  }
+}
