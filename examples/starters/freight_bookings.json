@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "columns": {
+    "booking": {
+      "required": true,
+      "unique": true
+    },
+    "container": {
+      "required": true,
+      "format": "container"
+    },
+    "departure": {
+      "required": true,
+      "type": "date"
+    }
+  }
+}
