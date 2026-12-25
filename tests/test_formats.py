@@ -110,3 +110,7 @@ class Formats(unittest.TestCase):
     def test_extension(self):
         self.assert_format("extension", ["csv","7z"],
                            [".csv","PDF","a/b"])
+
+    def test_ticket(self):
+        self.assert_format("ticket", ["OPS-17","A2-1"],
+                           ["OPS-0","ops-1","1A-1"])

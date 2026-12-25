@@ -34,3 +34,4 @@ membership or check digits. Inference never selects a format automatically.
 | mac | Colon-separated hardware addresses | 02:00:00:aa:bb:cc |
 | revision | Three numeric version components | 1.12.0 |
 | extension | Lowercase file extensions without a dot | csv |
+| ticket | Project tickets with positive sequence numbers | OPS-17 |
