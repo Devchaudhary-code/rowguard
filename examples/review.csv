@@ -1,0 +1,4 @@
+order_id,line,shipped,amount,currency,note
+001,1,2024-02-29,3.50,EUR,OK
+001,1,2023-02-29,-3.00,EURO,=1+1
+002,2,,,USD,
