@@ -8,3 +8,4 @@
 {"name":"reject_a_suffix_after_a_closing_quote","csv":"a\n\"x\"trailing\n","invalid":true}
 {"name":"allow_commas_inside_a_header","csv":"\"last, first\",id\nDoe,3\n","contract":{"columns":{"last, first":{},"id":{}}}}
 {"name":"treat_quoted_newlines_as_one_data_record","csv":"a\n\"one\ntwo\"\nthree\n","contract":null,"rows":2}
+{"name":"retain_tabs_within_quoted_tsv_values","csv":"x\ty\n\"a\tb\"\tc\n","contract":null,"delimiter":"tab","rows":1}
