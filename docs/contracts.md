@@ -18,6 +18,7 @@ CSV record, including blank physical records outside quoted fields.
 | Column property | Meaning |
 | --- | --- |
 | type | text (default), integer, decimal, boolean, date or email |
+| format | Optional [named format](formats.md) for text values only |
 | required | Boolean, default false. Reject empty and whitespace-only values |
 | unique | Boolean, default false. Compare nonblank strings exactly |
 | min / max | Inclusive numeric bounds as strings |
