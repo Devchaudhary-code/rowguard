@@ -3,3 +3,4 @@
 {"name":"duplicate_column_labels","raw":"{\"version\":1,\"columns\":{\"x\":{},\"x\":{}}}"}
 {"name":"overridden_type_declarations","raw":"{\"version\":1,\"columns\":{\"x\":{\"type\":\"date\",\"type\":\"text\"}}}"}
 {"name":"a_null_document","raw":"null"}
+{"name":"a_top_level_array","raw":"[{\"version\":1}]"}
