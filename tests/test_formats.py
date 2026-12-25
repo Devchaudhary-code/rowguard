@@ -42,3 +42,7 @@ class Formats(unittest.TestCase):
     def test_airport(self):
         self.assert_format("airport", ["MUC","DEL"],
                            ["EDDM","muc","MU2"])
+
+    def test_sku(self):
+        self.assert_format("sku", ["AC-123.x","a_2"],
+                           ["-X","A B","a/3","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"])

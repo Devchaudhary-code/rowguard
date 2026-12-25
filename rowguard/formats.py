@@ -10,6 +10,7 @@ PATTERNS = {
     "country3": r"[A-Z]{3}",
     "currency": r"[A-Z]{3}",
     "airport": r"[A-Z]{3}",
+    "sku": r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}",
 }
 
 
