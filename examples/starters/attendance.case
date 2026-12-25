@@ -1,0 +1,7 @@
+{
+  "pass": "session,present,enrolled\nS1,18,20\n",
+  "review": "session,present,enrolled\nS1,21,20\n",
+  "issues": {
+    "comparison": 1
+  }
+}

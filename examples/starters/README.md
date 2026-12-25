@@ -35,3 +35,4 @@ from the project root to exercise the catalog.
 | [exchange_rates](exchange_rates.json) | Zero or negative reference rate |
 | [subscriptions](subscriptions.json) | Expiry before activation |
 | [room_bookings](room_bookings.json) | Inverted booking dates |
+| [attendance](attendance.json) | Attendance above enrolment |
