@@ -94,3 +94,7 @@ class Formats(unittest.TestCase):
     def test_vin(self):
         self.assert_format("vin", ["1HGCM82633A004352"],
                            ["1IGCM82633A004352","VIN"])
+
+    def test_language(self):
+        self.assert_format("language", ["en-GB","de"],
+                           ["eng","en-gb","EN"])

@@ -30,3 +30,4 @@ membership or check digits. Inference never selects a format automatically.
 | gtin14 | Fourteen-digit shipping identifiers | 00012345678905 |
 | container | Freight container identifiers | ABCU1234567 |
 | vin | Uppercase VIN strings without I O or Q | 1HGCM82633A004352 |
+| language | Lowercase language pairs with an optional region | en-GB |
