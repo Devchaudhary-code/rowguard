@@ -32,3 +32,4 @@
 {"name":"reject_email_domains_without_a_dot","csv":"value\n\"person@internal\"\n","contract":{"columns":{"value":{"type":"email"}}},"issues":{"type":1},"affected":1}
 {"name":"flag_repeated_dots_in_email_domains","csv":"value\n\"shop@example..org\"\n","contract":{"columns":{"value":{"type":"email"}}},"issues":{"type":1},"affected":1}
 {"name":"distinguish_postal_codes_from_numeric_values","csv":"value\n\"01067\"\n","contract":{"columns":{"value":{"format":"postal_de"}}}}
+{"name":"report_invalid_stock_punctuation","csv":"value\n\"abc/def\"\n","contract":{"columns":{"value":{"format":"sku"}}},"issues":{"format":1},"affected":1}
