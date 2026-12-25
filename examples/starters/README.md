@@ -39,3 +39,4 @@ from the project root to exercise the catalog.
 | [assessment_scores](assessment_scores.json) | Points exceed assessment maximum |
 | [course_catalog](course_catalog.json) | A missing course title |
 | [library_loans](library_loans.json) | A due date before checkout |
+| [event_capacity](event_capacity.json) | Oversubscribed event |
