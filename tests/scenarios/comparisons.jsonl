@@ -1,0 +1,1 @@
+{"name":"allow_same_day_delivery","csv":"a,b\n2026-01-01,2026-01-01\n","contract":{"columns":{"a":{"type":"date"},"b":{"type":"date"}},"less_equal":[["a","b"]]}}
