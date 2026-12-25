@@ -1,0 +1,7 @@
+{
+  "pass": "component,revision,released\ncore-api,2.1.0,2026-06-01\n",
+  "review": "component,revision,released\ncore-api,2.1,2026-06-01\n",
+  "issues": {
+    "format": 1
+  }
+}

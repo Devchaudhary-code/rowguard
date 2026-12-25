@@ -41,3 +41,4 @@ from the project root to exercise the catalog.
 | [library_loans](library_loans.json) | A due date before checkout |
 | [event_capacity](event_capacity.json) | Oversubscribed event |
 | [support_queue](support_queue.json) | Unsupported priority |
+| [release_inventory](release_inventory.json) | Incomplete version string |

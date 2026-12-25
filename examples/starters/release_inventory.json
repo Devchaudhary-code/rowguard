@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "key": [
+    "component",
+    "revision"
+  ],
+  "columns": {
+    "component": {
+      "required": true,
+      "format": "slug"
+    },
+    "revision": {
+      "required": true,
+      "format": "revision"
+    },
+    "released": {
+      "required": true,
+      "type": "date"
+    }
+  }
+}
