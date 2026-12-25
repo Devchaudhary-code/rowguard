@@ -26,3 +26,4 @@
 {"name":"bare_string_keys","table":{"key":"x"}}
 {"name":"unlisted_key_fields","table":{"key":["y"]}}
 {"name":"repeated_key_components","table":{"key":["x","x"]}}
+{"name":"nested_key_arrays","table":{"key":[["x"]]}}
