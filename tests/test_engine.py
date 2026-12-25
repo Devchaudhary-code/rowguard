@@ -30,3 +30,10 @@ class Engine(unittest.TestCase):
         spec = {"columns": {"a": {"unique": True}}}
         r = scan(io.StringIO("a\n1\n1\n1\n"), spec)
         self.assertEqual(r.counts, {"duplicate": 2})
+
+    def test_reconciliation(self):
+        spec = compile_contract({"version": 1, "columns": {
+            "net": {"type": "decimal", "total": "3.01"}, "name": {}}})
+        r = scan(io.StringIO("name,net\na,1.00\nb,2.00\n"), spec)
+        self.assertEqual(r.bad_rows, 0)
+        self.assertEqual(r.samples, [{"code": "total", "column": 2, "record": 0}])
