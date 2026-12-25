@@ -17,4 +17,9 @@ table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:t
 th,td{padding:12px 16px;border-bottom:1px solid #e6ecf0}
 th{background:#e5edf1;font-size:.85rem}code{color:#075a65}
 footer{margin-top:2rem;font-size:.85rem}
+@media print{
+ body{background:white;font-size:10pt}main{width:100%;margin:0}
+ div{overflow:visible}tr,article{break-inside:avoid}h2{break-after:avoid}
+ thead{display:table-header-group}
+}
 """
