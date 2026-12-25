@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "paid",
+      "balance"
+    ]
+  ],
+  "columns": {
+    "invoice": {
+      "required": true,
+      "unique": true
+    },
+    "paid": {
+      "required": true,
+      "type": "decimal",
+      "scale": 2,
+      "min": "0"
+    },
+    "balance": {
+      "required": true,
+      "type": "decimal",
+      "scale": 2,
+      "min": "0"
+    }
+  }
+}

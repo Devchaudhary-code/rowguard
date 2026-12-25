@@ -1,0 +1,7 @@
+{
+  "pass": "invoice,paid,balance\nI1,5.25,8.50\n",
+  "review": "invoice,paid,balance\nI1,10.50,8.50\n",
+  "issues": {
+    "comparison": 1
+  }
+}
