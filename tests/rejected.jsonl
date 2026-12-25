@@ -31,3 +31,4 @@
 {"name":"string_uniqueness_flags","rule":{"unique":"true"}}
 {"name":"integer_required_flags","rule":{"required":0}}
 {"name":"bare_numeric_bounds","rule":{"type":"decimal","min":0}}
+{"name":"unparseable_minimums","rule":{"type":"integer","min":"zero"}}
