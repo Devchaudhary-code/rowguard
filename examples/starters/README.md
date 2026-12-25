@@ -20,3 +20,4 @@ from the project root to exercise the catalog.
 | [product_labels](product_labels.json) | Barcode stripped of a leading zero |
 | [pallets](pallets.json) | Wrong length on a logistics identifier |
 | [warehouse_receipts](warehouse_receipts.json) | Damaged units exceed the delivery |
+| [supplier_contacts](supplier_contacts.json) | Malformed contact address |
