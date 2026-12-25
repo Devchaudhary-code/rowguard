@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "columns": {
+    "flight": {
+      "required": true,
+      "format": "sku"
+    },
+    "origin": {
+      "required": true,
+      "format": "airport"
+    },
+    "destination": {
+      "required": true,
+      "format": "airport"
+    },
+    "departure": {
+      "required": true,
+      "format": "time_hm"
+    }
+  }
+}

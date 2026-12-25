@@ -23,3 +23,4 @@ from the project root to exercise the catalog.
 | [supplier_contacts](supplier_contacts.json) | Malformed contact address |
 | [domestic_shipping](domestic_shipping.json) | Lost leading zero on a German postal code |
 | [freight_bookings](freight_bookings.json) | Invalid container category |
+| [flight_schedule](flight_schedule.json) | Invalid local departure minute |

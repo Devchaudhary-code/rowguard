@@ -1,0 +1,7 @@
+{
+  "pass": "flight,origin,destination,departure\nAB1,MUC,DEL,09:30\n",
+  "review": "flight,origin,destination,departure\nAB1,MUC,DEL,09:60\n",
+  "issues": {
+    "format": 1
+  }
+}
