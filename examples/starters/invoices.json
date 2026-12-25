@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "less_equal": [
+    [
+      "issued",
+      "due"
+    ]
+  ],
+  "columns": {
+    "invoice": {
+      "required": true,
+      "unique": true
+    },
+    "issued": {
+      "required": true,
+      "type": "date"
+    },
+    "due": {
+      "required": true,
+      "type": "date"
+    },
+    "gross": {
+      "required": true,
+      "type": "decimal",
+      "scale": 2,
+      "min": "0"
+    }
+  }
+}

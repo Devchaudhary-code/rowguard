@@ -1,0 +1,7 @@
+{
+  "pass": "invoice,issued,due,gross\nI1,2026-03-01,2026-04-01,8.35\n",
+  "review": "invoice,issued,due,gross\nI1,2026-03-01,2026-02-01,8.35\n",
+  "issues": {
+    "comparison": 1
+  }
+}
