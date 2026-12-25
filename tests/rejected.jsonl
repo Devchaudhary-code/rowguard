@@ -37,3 +37,4 @@
 {"name":"floating_point_totals","rule":{"type":"decimal","total":3.14}}
 {"name":"empty_choice_lists","rule":{"choices":[]}}
 {"name":"nonstring_categories","rule":{"choices":[false]}}
+{"name":"blank_categories","rule":{"choices":[""]}}
