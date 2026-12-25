@@ -26,6 +26,7 @@ CSV record, including blank physical records outside quoted fields.
 | choices | 1–500 distinct nonblank strings without outer whitespace |
 | min_length | Minimum code points in a nonblank field, 1 to max_length |
 | scale | Decimal fields only. Maximum digits after the point, 0 to 126, including trailing zeros |
+| earliest / latest | Inclusive YYYY-MM-DD bounds on date fields |
 | max_length | 1–131072 Unicode code points |
 
 Blank cells skip type, range, category, length and unique checks. Whitespace

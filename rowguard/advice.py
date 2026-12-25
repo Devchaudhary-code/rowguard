@@ -1,4 +1,6 @@
 ADVICE = {
+    "early": "Confirm the start of the permitted date range.",
+    "late": "Check the final permitted date.",
     "scale": "Verify fractional digits before rounding the source amount.",
     "too_short": "Check the minimum character count for this field.",
     "format": "Check the expected text format in the contract.",

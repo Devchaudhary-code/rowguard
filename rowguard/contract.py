@@ -3,7 +3,7 @@ from .fields import problems
 from .formats import PATTERNS
 from .numbers import amount
 from .safety import formula
-from .types import KINDS
+from .types import KINDS, valid
 
 
 def require(condition):
@@ -13,7 +13,7 @@ def require(condition):
 
 def column(rule):
     require(isinstance(rule, dict))
-    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total", "format", "min_length", "scale"})
+    require(rule.keys() <= {"type", "required", "unique", "min", "max", "choices", "max_length", "total", "format", "min_length", "scale", "earliest", "latest"})
     require(rule.get("type", "text") in KINDS)
     if "format" in rule:
         require(rule.get("type", "text") == "text")
@@ -34,6 +34,12 @@ def column(rule):
     if "scale" in rule:
         require(rule.get("type") == "decimal")
         require(type(rule["scale"]) is int and 0 <= rule["scale"] <= 126)
+    for edge in ("earliest", "latest"):
+        if edge in rule:
+            require(rule.get("type") == "date")
+            require(isinstance(rule[edge], str) and valid("date", rule[edge]))
+    if "earliest" in rule and "latest" in rule:
+        require(rule["earliest"] <= rule["latest"])
     if "choices" in rule:
         choices = rule["choices"]
         require(isinstance(choices, list) and 0 < len(choices) <= 500)
