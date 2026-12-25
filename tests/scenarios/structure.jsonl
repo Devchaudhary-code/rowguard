@@ -3,3 +3,4 @@
 {"name":"allow_an_intentionally_empty_batch","csv":"a,b\n","contract":{"columns":{"a":{},"b":{}},"min_rows":0}}
 {"name":"reject_values_after_a_blank_header","csv":"\nx\n","issues":{"no_header":1,"width":1},"affected":1}
 {"name":"identify_an_empty_first_label","csv":",b\n1,2\n","issues":{"header":1}}
+{"name":"flag_trailing_header_padding","csv":"a ,b\n1,2\n","issues":{"header":1}}
