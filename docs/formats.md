@@ -32,3 +32,4 @@ membership or check digits. Inference never selects a format automatically.
 | vin | Uppercase VIN strings without I O or Q | 1HGCM82633A004352 |
 | language | Lowercase language pairs with an optional region | en-GB |
 | mac | Colon-separated hardware addresses | 02:00:00:aa:bb:cc |
+| revision | Three numeric version components | 1.12.0 |

@@ -102,3 +102,7 @@ class Formats(unittest.TestCase):
     def test_mac(self):
         self.assert_format("mac", ["02:00:00:aa:bb:cc"],
                            ["00-11-22-33-44-55","00:11:22:33:44"])
+
+    def test_revision(self):
+        self.assert_format("revision", ["1.12.0"],
+                           ["v1.0.0","1.2","1.2.3-beta"])
