@@ -9,6 +9,7 @@ PATTERNS = {
     "country2": r"[A-Z]{2}",
     "country3": r"[A-Z]{3}",
     "currency": r"[A-Z]{3}",
+    "airport": r"[A-Z]{3}",
 }
 
 
