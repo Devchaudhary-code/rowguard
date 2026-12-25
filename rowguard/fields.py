@@ -16,3 +16,7 @@ def problems(value, rule):
         yield "below_min"
     elif "max" in rule and amount(value) > amount(rule["max"]):
         yield "above_max"
+    if "choices" in rule and value not in rule["choices"]:
+        yield "choice"
+    if "max_length" in rule and len(value) > rule["max_length"]:
+        yield "length"
