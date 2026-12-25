@@ -28,3 +28,4 @@ membership or check digits. Inference never selects a format automatically.
 | ean13 | Thirteen-digit barcode strings | 4006381333931 |
 | upc_a | Twelve-digit product codes | 036000291452 |
 | gtin14 | Fourteen-digit shipping identifiers | 00012345678905 |
+| container | Freight container identifiers | ABCU1234567 |
