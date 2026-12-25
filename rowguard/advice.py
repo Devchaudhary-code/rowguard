@@ -1,4 +1,5 @@
 ADVICE = {
+    "total": "Reconcile the column sum against the source control total.",
     "no_header": "Provide a nonempty first row with column names.",
     "header": "Use a printable name of 1–256 characters without outer spaces.",
     "duplicate_header": "Give each column a distinct name.",
