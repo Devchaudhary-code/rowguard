@@ -18,3 +18,4 @@ membership or check digits. Inference never selects a format automatically.
 | currency | Three uppercase currency letters | EUR |
 | airport | Three-letter uppercase airport locations | MUC |
 | sku | Stock codes up to 64 characters | AC-123.x |
+| slug | Lowercase hyphenated slugs | new-item-2 |

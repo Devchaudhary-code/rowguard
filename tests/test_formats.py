@@ -46,3 +46,7 @@ class Formats(unittest.TestCase):
     def test_sku(self):
         self.assert_format("sku", ["AC-123.x","a_2"],
                            ["-X","A B","a/3","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"])
+
+    def test_slug(self):
+        self.assert_format("slug", ["new-item-2"],
+                           ["New","a--b","-a","a_2"])
