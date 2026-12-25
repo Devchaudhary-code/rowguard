@@ -26,6 +26,7 @@ PATTERNS = {
     "language": r"[a-z]{2}(?:-[A-Z]{2})?",
     "mac": r"(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}",
     "revision": r"[0-9]+(?:[.][0-9]+){2}",
+    "extension": r"[a-z0-9]{1,16}",
 }
 
 

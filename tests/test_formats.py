@@ -106,3 +106,7 @@ class Formats(unittest.TestCase):
     def test_revision(self):
         self.assert_format("revision", ["1.12.0"],
                            ["v1.0.0","1.2","1.2.3-beta"])
+
+    def test_extension(self):
+        self.assert_format("extension", ["csv","7z"],
+                           [".csv","PDF","a/b"])
