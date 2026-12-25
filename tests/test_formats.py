@@ -70,3 +70,7 @@ class Formats(unittest.TestCase):
     def test_time_hm(self):
         self.assert_format("time_hm", ["00:00","23:59"],
                            ["24:00","1:00","09:60"])
+
+    def test_time_hms(self):
+        self.assert_format("time_hms", ["12:30:59"],
+                           ["12:00","14:60:00","08:33:60"])

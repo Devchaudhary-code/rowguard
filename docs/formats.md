@@ -24,3 +24,4 @@ membership or check digits. Inference never selects a format automatically.
 | month | Year and month periods | 2026-01 |
 | quarter | Quarterly reporting periods | 2026-Q3 |
 | time_hm | 24-hour times to minutes | 00:00 |
+| time_hms | 24-hour times to seconds | 12:30:59 |
