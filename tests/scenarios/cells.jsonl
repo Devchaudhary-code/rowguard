@@ -2,3 +2,4 @@
 {"name":"accept_blank_optional_dates","csv":"value\n\"\"\n","contract":{"columns":{"value":{"type":"date"}}}}
 {"name":"flag_leading_nonbreaking_spaces","csv":"value\n\" text\"\n","contract":{"columns":{"value":{}}},"issues":{"padding":1},"affected":1}
 {"name":"reject_embedded_null_bytes","csv":"value\n\"x\u0000y\"\n","contract":{"columns":{"value":{}}},"issues":{"nul":1},"affected":1}
+{"name":"treat_astral_characters_as_one_code_point","csv":"value\n\"🙂\"\n","contract":{"columns":{"value":{"max_length":1}}}}
