@@ -98,3 +98,7 @@ class Formats(unittest.TestCase):
     def test_language(self):
         self.assert_format("language", ["en-GB","de"],
                            ["eng","en-gb","EN"])
+
+    def test_mac(self):
+        self.assert_format("mac", ["02:00:00:aa:bb:cc"],
+                           ["00-11-22-33-44-55","00:11:22:33:44"])
