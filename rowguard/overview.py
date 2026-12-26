@@ -7,10 +7,12 @@ class Column:
     def __init__(self):
         self.candidate = Candidate()
         self.shortest = self.longest = None
+        self.multiline = 0
         self.padding = self.nul = self.formulas = 0
 
     def observe(self, value):
         self.candidate.observe(value)
+        self.multiline += "\n" in value or "\r" in value
         self.formulas += formula(value)
         self.padding += value.strip() != value
         self.nul += "\x00" in value
@@ -25,6 +27,7 @@ class Column:
             "type": self.candidate.rule()["type"] if self.candidate.present else None,
             "shortest": self.shortest,
             "longest": self.longest,
+            "multiline": self.multiline,
             "formula": self.formulas,
             "padding": self.padding,
             "nul": self.nul,
