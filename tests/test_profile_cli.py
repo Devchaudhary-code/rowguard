@@ -39,3 +39,12 @@ class ProfileCLI(unittest.TestCase):
             self.assertIn(b"Column profile", content)
             self.assertEqual(invoke(*args, data=b"a,b\n1,2\n").returncode, 2)
             self.assertEqual(path.read_bytes(), content)
+
+    def test_atomic_parse(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "summary.json"
+            run = invoke("profile", "-", "-o", str(path), data=b"a,b\n1,2\nsecret\n")
+            self.assertEqual(run.returncode, 2)
+            self.assertFalse(path.exists())
+            self.assertIn(b"record 2", run.stderr)
+            self.assertNotIn(b"secret", run.stderr)
