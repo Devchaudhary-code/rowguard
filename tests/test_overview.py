@@ -72,3 +72,10 @@ class Tables(unittest.TestCase):
         self.assertEqual(result["rows"], 2)
         self.assertEqual([c["type"] for c in result["columns"]],
                          ["text", "text", "decimal"])
+
+    def test_dialects(self):
+        for delimiter, sep in (("tab", "\t"), ("pipe", "|")):
+            data = f'a{sep}b\r\n1{sep}"one\r\ntwo"\r\n'
+            result = overview(io.StringIO(data, newline=""), delimiter)
+            self.assertEqual(result["rows"], 1)
+            self.assertEqual(result["columns"][1]["multiline"], 1)
