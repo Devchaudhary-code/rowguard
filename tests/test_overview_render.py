@@ -26,3 +26,8 @@ class Rendering(unittest.TestCase):
         text = summary(overview(io.StringIO('x\n""\n')))
         self.assertIn("0.00% | length n/a", text)
         self.assertIn("n/a | length n/a", summary(overview(io.StringIO("x\n"))))
+
+    def test_indicators(self):
+        text = summary(overview(io.StringIO('x\n" =test\x00\nx"\n')))
+        for indicator in ("formula", "padding", "nul", "multiline"):
+            self.assertIn(indicator + "=1", text)
