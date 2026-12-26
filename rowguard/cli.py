@@ -6,6 +6,8 @@ from . import __version__
 from .engine import scan
 from .errors import InputError
 from .files import emit, load_contract, source
+from .overview import overview
+from . import overview_render
 from .profile import infer
 from .render import as_json, summary
 from .report import report
@@ -46,7 +48,11 @@ def parser():
     draft = commands.add_parser(
         "infer", help="draft a contract containing column names",
         description="Requires a header and data. The first record is copied into the contract.")
-    for command in (check, draft):
+    profile = commands.add_parser(
+        "profile", help="summarize columns without printing source values",
+        description="Inspect a rectangular file with a header. Use check for validation.")
+    profile.add_argument("-f", "--format", action=Once, choices=FORMATS, default="text")
+    for command in (check, draft, profile):
         command.add_argument("input", help="CSV file or - for stdin")
         command.add_argument("-d", "--delimiter", action=Once, choices=DELIMITERS,
                              default="comma", help="default comma, no automatic detection")
@@ -64,7 +70,12 @@ def execute(args):
             raise InputError("Sample limit must be between 0 and 1000.")
         spec = load_contract(args.contract) if args.contract is not None else None
     with source(args.input) as stream:
-        if args.command == "infer":
+        if args.command == "profile":
+            renderers = {"text": overview_render.summary, "json": overview_render.as_json,
+                         "html": overview_render.report}
+            payload = renderers[args.format](overview(stream, args.delimiter))
+            status = 0
+        elif args.command == "infer":
             spec = infer(stream, args.delimiter)
             payload = json.dumps(spec, indent=2) + "\n"
             if len(payload) > 262144:
