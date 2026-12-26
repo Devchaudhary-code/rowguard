@@ -54,3 +54,9 @@ class ProfileCLI(unittest.TestCase):
         self.assertEqual(run.returncode, 2)
         self.assertFalse(run.stdout)
         self.assertNotIn(b"sensitive", run.stderr)
+
+    def test_contract_flags(self):
+        for flag, value in (("-c", "private.json"), ("--limit", "3")):
+            run = invoke("profile", "-", flag, value, data=b"a\nb\n")
+            self.assertEqual(run.returncode, 2)
+            self.assertNotIn(b"private", run.stderr)
