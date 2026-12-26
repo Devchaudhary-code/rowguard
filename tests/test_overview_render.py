@@ -3,7 +3,7 @@ import json
 import unittest
 
 from rowguard.overview import overview
-from rowguard.overview_render import as_json
+from rowguard.overview_render import as_json, summary
 
 
 class Rendering(unittest.TestCase):
@@ -15,3 +15,9 @@ class Rendering(unittest.TestCase):
         self.assertEqual(json.loads(output), self.data)
         self.assertEqual(output, as_json(dict(reversed(list(self.data.items())))))
         self.assertTrue(output.endswith("\n"))
+
+    def test_summary(self):
+        text = summary(self.data)
+        self.assertIn("PROFILE | 2 records | 2 columns", text)
+        self.assertIn("#1 text | 1 filled | 1 blank", text)
+        self.assertIn("#2 integer | 2 filled | 0 blank", text)
