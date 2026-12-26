@@ -9,8 +9,18 @@ def as_json(data):
     return json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n"
 
 
+def highlight(data):
+    if not data["rows"]:
+        return "Header only. No data records to summarize."
+    worst = max(data["columns"], key=lambda item: item["blank"])
+    if not worst["blank"]:
+        return "No blank cells."
+    return f"Most blanks: column {worst['column']} ({worst['blank']} of {data['rows']})."
+
+
 def summary(data):
     lines = [f"PROFILE | {data['rows']} records | {len(data['columns'])} columns"]
+    lines.append(highlight(data))
     for item in data["columns"]:
         kind = item["type"] or "unknown"
         percent = item["filled_percent"]
@@ -42,6 +52,7 @@ def report(data):
 <body><main><header><strong>Rowguard / CSV</strong>Profile</header>
 <h1>Column profile</h1>
 <p>{data['rows']:,} records · {len(columns)} columns · Run check for a validation decision.</p>
+<p>{highlight(data)}</p>
 {content}
 <footer>Offline report · Column names and source values excluded</footer>
 </main></body></html>
