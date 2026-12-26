@@ -35,3 +35,11 @@ worker for hostile workloads. Contract authors control computational cost.
 
 Report concerns privately to the repository owner with a minimal synthetic
 reproduction. Keep production exports, reports, secrets and paths out of issues.
+
+## Sharing profiles
+
+The profile command excludes raw headers and cell values. Counts, inferred
+types, field lengths and indicator frequencies can still identify rare records
+or expose operational details in small groups. Treat reports as private and
+review them before sharing. Profiles do not apply a contract or certify an
+export for spreadsheet use.
