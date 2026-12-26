@@ -1,6 +1,8 @@
+import io
 import unittest
 
-from rowguard.overview import Column
+from rowguard.errors import InputError
+from rowguard.overview import Column, overview
 
 
 class Metrics(unittest.TestCase):
@@ -43,3 +45,11 @@ class Metrics(unittest.TestCase):
         self.assertEqual(self.measure("a", "b", "")["filled_percent"], 66.67)
         self.assertEqual(self.measure("")["filled_percent"], 0)
         self.assertIsNone(self.measure()["filled_percent"])
+
+
+class Tables(unittest.TestCase):
+    def test_headers(self):
+        for data in ("", "secret,secret\n", "@secret\n", ",secret\n"):
+            with self.subTest(data=data), self.assertRaises(InputError) as caught:
+                overview(io.StringIO(data))
+            self.assertNotIn("secret", str(caught.exception))
