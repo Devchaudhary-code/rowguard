@@ -34,3 +34,7 @@ class Metrics(unittest.TestCase):
     def test_formula_count(self):
         item = self.measure("-1.20", "=1", "\u200b@abc", "A+B", "+2")
         self.assertEqual(item["formula"], 2)
+
+    def test_multiline(self):
+        item = self.measure("a\r\nb", "c\nd\ne", "f\rg", "ok")
+        self.assertEqual(item["multiline"], 3)
