@@ -12,6 +12,7 @@ class Column:
     def export(self, position):
         return {
             "column": position,
+            "type": self.candidate.rule()["type"] if self.candidate.present else None,
             "filled": self.candidate.present,
             "blank": self.candidate.empty,
         }
