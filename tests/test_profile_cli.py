@@ -72,3 +72,10 @@ class ProfileCLI(unittest.TestCase):
         self.assertEqual(data["rows"], 4)
         self.assertEqual([x["filled_percent"] for x in data["columns"]], [100, 75, 75, 75])
         self.assertEqual(data["columns"][3]["multiline"], 1)
+
+    def test_inference_parity(self):
+        path = "examples/profile.csv"
+        profile = json.loads(invoke("profile", path, "-f", "json").stdout)
+        draft = json.loads(invoke("infer", path).stdout)
+        self.assertEqual([x["type"] for x in profile["columns"]],
+                         [x["type"] for x in draft["columns"].values()])
