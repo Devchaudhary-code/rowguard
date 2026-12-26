@@ -30,3 +30,7 @@ class Metrics(unittest.TestCase):
         self.assertEqual(item["blank"], 1)
         self.assertEqual(item["padding"], 2)
         self.assertEqual(item["nul"], 1)
+
+    def test_formula_count(self):
+        item = self.measure("-1.20", "=1", "\u200b@abc", "A+B", "+2")
+        self.assertEqual(item["formula"], 2)
