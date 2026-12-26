@@ -36,3 +36,10 @@ class Rendering(unittest.TestCase):
         for render in (report, summary, as_json):
             with self.subTest(render=render.__name__):
                 self.assertNotIn("secret", render(self.data))
+
+    def test_offline(self):
+        page = report(self.data)
+        self.assertIn("default-src 'none'", page)
+        self.assertNotIn("<script", page)
+        self.assertIn("Run check", page)
+        self.assertEqual(page.count("<table>"), 2)
