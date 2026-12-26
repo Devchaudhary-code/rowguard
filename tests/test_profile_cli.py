@@ -27,3 +27,15 @@ class ProfileCLI(unittest.TestCase):
         self.assertIn(b"formula=1", run.stdout)
         self.assertNotIn(b"PASS", run.stdout)
         self.assertEqual(invoke("check", "-", data=data).returncode, 1)
+
+    def test_exclusive(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "summary.html"
+            args = ("profile", "-", "-f", "html", "-o", str(path))
+            run = invoke(*args, data=b"x\n1\n")
+            self.assertEqual(run.returncode, 0)
+            self.assertFalse(run.stdout)
+            content = path.read_bytes()
+            self.assertIn(b"Column profile", content)
+            self.assertEqual(invoke(*args, data=b"a,b\n1,2\n").returncode, 2)
+            self.assertEqual(path.read_bytes(), content)
