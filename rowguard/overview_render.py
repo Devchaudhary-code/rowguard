@@ -1,6 +1,9 @@
 """Render aggregate data only. Callers must never supply source values."""
 import json
 
+from .report import table
+from .theme import CSS
+
 
 def as_json(data):
     return json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n"
@@ -20,3 +23,22 @@ def summary(data):
         if flags:
             lines.append("    " + " | ".join(flags))
     return "\n".join(lines) + "\n"
+
+
+def report(data):
+    columns = data["columns"]
+    content = table("Coverage", ["Column", "Type hint", "Filled", "Blank", "Filled %"],
+                    ((c["column"], c["type"] or "unknown", c["filled"], c["blank"],
+                      c["filled_percent"] if data["rows"] else "n/a") for c in columns))
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rowguard | Column profile</title><style>{CSS}</style></head>
+<body><main><header><strong>Rowguard / CSV</strong>Profile</header>
+<h1>Column profile</h1>
+<p>{data['rows']:,} records · {len(columns)} columns · Run check for a validation decision.</p>
+{content}
+<footer>Offline report · Column names and source values excluded</footer>
+</main></body></html>
+"""
