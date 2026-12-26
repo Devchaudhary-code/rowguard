@@ -53,3 +53,9 @@ class Tables(unittest.TestCase):
             with self.subTest(data=data), self.assertRaises(InputError) as caught:
                 overview(io.StringIO(data))
             self.assertNotIn("secret", str(caught.exception))
+
+    def test_no_rows(self):
+        result = overview(io.StringIO("a,b\n"))
+        self.assertEqual(result["rows"], 0)
+        self.assertEqual([x["column"] for x in result["columns"]], [1, 2])
+        self.assertTrue(all(x["type"] is None for x in result["columns"]))
