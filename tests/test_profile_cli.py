@@ -48,3 +48,9 @@ class ProfileCLI(unittest.TestCase):
             self.assertFalse(path.exists())
             self.assertIn(b"record 2", run.stderr)
             self.assertNotIn(b"secret", run.stderr)
+
+    def test_encoding(self):
+        run = invoke("profile", "-", data=b"x\nsensitive\xff")
+        self.assertEqual(run.returncode, 2)
+        self.assertFalse(run.stdout)
+        self.assertNotIn(b"sensitive", run.stderr)
