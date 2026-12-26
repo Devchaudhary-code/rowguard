@@ -64,3 +64,11 @@ class ProfileCLI(unittest.TestCase):
     def test_duplicate_flags(self):
         for args in (("-f", "json", "--format=text"), ("-d", "tab", "-d", "pipe")):
             self.assertEqual(invoke("profile", "-", *args, data=b"a\nb\n").returncode, 2)
+
+    def test_catalog(self):
+        run = invoke("profile", "examples/profile.csv", "-f", "json")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        data = json.loads(run.stdout)
+        self.assertEqual(data["rows"], 4)
+        self.assertEqual([x["filled_percent"] for x in data["columns"]], [100, 75, 75, 75])
+        self.assertEqual(data["columns"][3]["multiline"], 1)
