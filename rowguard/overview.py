@@ -1,15 +1,17 @@
 """One-pass positional statistics. Never retain header names in the result."""
 from .profile import Candidate
+from .safety import formula
 
 
 class Column:
     def __init__(self):
         self.candidate = Candidate()
         self.shortest = self.longest = None
-        self.padding = self.nul = 0
+        self.padding = self.nul = self.formulas = 0
 
     def observe(self, value):
         self.candidate.observe(value)
+        self.formulas += formula(value)
         self.padding += value.strip() != value
         self.nul += "\x00" in value
         if value.strip():
@@ -23,6 +25,7 @@ class Column:
             "type": self.candidate.rule()["type"] if self.candidate.present else None,
             "shortest": self.shortest,
             "longest": self.longest,
+            "formula": self.formulas,
             "padding": self.padding,
             "nul": self.nul,
             "filled": self.candidate.present,
