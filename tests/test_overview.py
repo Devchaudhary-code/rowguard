@@ -65,3 +65,10 @@ class Tables(unittest.TestCase):
             data = 'a,b\n"x\ny",1\n' + tail
             with self.assertRaisesRegex(InputError, "record 2"):
                 overview(io.StringIO(data))
+
+    def test_semicolon(self):
+        data = 'id;item;cost\n001;"a;b";9.50\n002;hat;1\n'
+        result = overview(io.StringIO(data), "semicolon")
+        self.assertEqual(result["rows"], 2)
+        self.assertEqual([c["type"] for c in result["columns"]],
+                         ["text", "text", "decimal"])
