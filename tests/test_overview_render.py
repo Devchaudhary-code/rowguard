@@ -48,3 +48,8 @@ class Rendering(unittest.TestCase):
         data = overview(io.StringIO("a,b,c\nx,,\ny,,\n"))
         for render in (report, summary):
             self.assertIn("Most blanks: column 2 (2 of 2)", render(data))
+
+    def test_coverage_messages(self):
+        for render in (report, summary):
+            self.assertIn("Header only", render(overview(io.StringIO("x\n"))))
+            self.assertIn("No blank cells", render(overview(io.StringIO("x\n1\n"))))
