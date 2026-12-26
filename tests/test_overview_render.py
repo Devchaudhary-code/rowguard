@@ -43,3 +43,8 @@ class Rendering(unittest.TestCase):
         self.assertNotIn("<script", page)
         self.assertIn("Run check", page)
         self.assertEqual(page.count("<table>"), 2)
+
+    def test_tied_coverage(self):
+        data = overview(io.StringIO("a,b,c\nx,,\ny,,\n"))
+        for render in (report, summary):
+            self.assertIn("Most blanks: column 2 (2 of 2)", render(data))
