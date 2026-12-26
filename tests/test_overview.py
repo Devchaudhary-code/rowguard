@@ -38,3 +38,8 @@ class Metrics(unittest.TestCase):
     def test_multiline(self):
         item = self.measure("a\r\nb", "c\nd\ne", "f\rg", "ok")
         self.assertEqual(item["multiline"], 3)
+
+    def test_completeness(self):
+        self.assertEqual(self.measure("a", "b", "")["filled_percent"], 66.67)
+        self.assertEqual(self.measure("")["filled_percent"], 0)
+        self.assertIsNone(self.measure()["filled_percent"])
