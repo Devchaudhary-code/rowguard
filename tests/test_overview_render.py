@@ -21,3 +21,8 @@ class Rendering(unittest.TestCase):
         self.assertIn("PROFILE | 2 records | 2 columns", text)
         self.assertIn("#1 text | 1 filled | 1 blank", text)
         self.assertIn("#2 integer | 2 filled | 0 blank", text)
+
+    def test_missing_ranges(self):
+        text = summary(overview(io.StringIO('x\n""\n')))
+        self.assertIn("0.00% | length n/a", text)
+        self.assertIn("n/a | length n/a", summary(overview(io.StringIO("x\n"))))
