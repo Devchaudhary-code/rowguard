@@ -79,3 +79,15 @@ class Tables(unittest.TestCase):
             result = overview(io.StringIO(data, newline=""), delimiter)
             self.assertEqual(result["rows"], 1)
             self.assertEqual(result["columns"][1]["multiline"], 1)
+
+    def test_stream(self):
+        class Source:
+            def __init__(self):
+                self.rows = iter(["code\n"] + [f"{i}\n" for i in range(500)])
+
+            def readline(self, limit):
+                return next(self.rows, "")
+
+        result = overview(Source())
+        self.assertEqual(result["rows"], 500)
+        self.assertLess(len(str(result)), 500)
