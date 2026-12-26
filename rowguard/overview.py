@@ -1,4 +1,8 @@
 """One-pass positional statistics. Never retain header names in the result."""
+from .errors import InputError
+from .headers import check_header
+from .results import Result
+from .source import records
 from .profile import Candidate
 from .safety import formula
 
@@ -36,3 +40,24 @@ class Column:
             "filled": self.candidate.present,
             "blank": self.candidate.empty,
         }
+
+
+def overview(stream, delimiter="comma"):
+    rows = records(stream, delimiter)
+    names = next(rows, [])
+    header = Result(limit=0)
+    check_header(names, header)
+    if header.counts:
+        raise InputError("Invalid header. Run check for positional details.")
+    columns = [Column() for _ in names]
+    count = 0
+    for count, row in enumerate(rows, 1):
+        if len(row) != len(columns):
+            raise InputError(f"Unexpected width at record {count}. Check the delimiter.")
+        for column, value in zip(columns, row):
+            column.observe(value)
+    return {
+        "version": 1,
+        "rows": count,
+        "columns": [column.export(i) for i, column in enumerate(columns, 1)],
+    }
