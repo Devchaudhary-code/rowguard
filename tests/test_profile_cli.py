@@ -60,3 +60,7 @@ class ProfileCLI(unittest.TestCase):
             run = invoke("profile", "-", flag, value, data=b"a\nb\n")
             self.assertEqual(run.returncode, 2)
             self.assertNotIn(b"private", run.stderr)
+
+    def test_duplicate_flags(self):
+        for args in (("-f", "json", "--format=text"), ("-d", "tab", "-d", "pipe")):
+            self.assertEqual(invoke("profile", "-", *args, data=b"a\nb\n").returncode, 2)
