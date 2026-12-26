@@ -22,7 +22,9 @@ class Column:
             self.longest = size if self.longest is None else max(size, self.longest)
 
     def export(self, position):
+        total = self.candidate.present + self.candidate.empty
         return {
+            "filled_percent": round(100 * self.candidate.present / total, 2) if total else None,
             "column": position,
             "type": self.candidate.rule()["type"] if self.candidate.present else None,
             "shortest": self.shortest,
