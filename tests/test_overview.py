@@ -59,3 +59,9 @@ class Tables(unittest.TestCase):
         self.assertEqual(result["rows"], 0)
         self.assertEqual([x["column"] for x in result["columns"]], [1, 2])
         self.assertTrue(all(x["type"] is None for x in result["columns"]))
+
+    def test_width(self):
+        for tail in ("x", "x,y,z"):
+            data = 'a,b\n"x\ny",1\n' + tail
+            with self.assertRaisesRegex(InputError, "record 2"):
+                overview(io.StringIO(data))
