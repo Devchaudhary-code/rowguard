@@ -91,3 +91,7 @@ class Tables(unittest.TestCase):
         result = overview(Source())
         self.assertEqual(result["rows"], 500)
         self.assertLess(len(str(result)), 500)
+
+    def test_parser_error(self):
+        with self.assertRaises(InputError):
+            overview(io.StringIO('a,b\n1,2\n3,"open'))
