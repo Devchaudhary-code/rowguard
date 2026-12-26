@@ -18,3 +18,9 @@ class Metrics(unittest.TestCase):
         self.assertIsNone(self.measure("", " ")["type"])
         self.assertEqual(self.measure("007", "12")["type"], "text")
         self.assertEqual(self.measure("1", "2.50")["type"], "decimal")
+
+    def test_extrema(self):
+        item = self.measure("🙂", "é", "  ", "XYZ")
+        self.assertEqual((item["shortest"], item["longest"]), (1, 3))
+        self.assertIsNone(self.measure("")["longest"])
+        self.assertIsNone(self.measure("")["shortest"])
