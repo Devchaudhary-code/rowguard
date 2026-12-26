@@ -1,5 +1,12 @@
 # Changes
 
+## 1.2.0
+
+- Inspect column coverage, type hints, length ranges and cell indicators
+  using `profile`. Text, JSON and standalone HTML are supported.
+- The profile command is descriptive. Existing check, infer and lint exit
+  codes and version 1 contract semantics are unchanged.
+
 ## 1.1.0
 
 - Lint JSON contracts independently with `python -m rowguard lint PATH`.
