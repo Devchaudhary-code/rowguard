@@ -6,9 +6,12 @@ class Column:
     def __init__(self):
         self.candidate = Candidate()
         self.shortest = self.longest = None
+        self.padding = self.nul = 0
 
     def observe(self, value):
         self.candidate.observe(value)
+        self.padding += value.strip() != value
+        self.nul += "\x00" in value
         if value.strip():
             size = len(value)
             self.shortest = size if self.shortest is None else min(size, self.shortest)
@@ -20,6 +23,8 @@ class Column:
             "type": self.candidate.rule()["type"] if self.candidate.present else None,
             "shortest": self.shortest,
             "longest": self.longest,
+            "padding": self.padding,
+            "nul": self.nul,
             "filled": self.candidate.present,
             "blank": self.candidate.empty,
         }
