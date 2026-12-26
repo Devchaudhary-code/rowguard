@@ -30,6 +30,10 @@ def report(data):
     content = table("Coverage", ["Column", "Type hint", "Filled", "Blank", "Filled %"],
                     ((c["column"], c["type"] or "unknown", c["filled"], c["blank"],
                       c["filled_percent"] if data["rows"] else "n/a") for c in columns))
+    content += table("Lengths and indicators",
+                     ["Column", "Shortest", "Longest", "Padding", "Formula", "NUL", "Multiline"],
+                     ((c["column"], c["shortest"] or "n/a", c["longest"] or "n/a",
+                       c["padding"], c["formula"], c["nul"], c["multiline"]) for c in columns))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
