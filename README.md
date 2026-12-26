@@ -24,6 +24,20 @@ The first command passes. The second intentionally exits **1**. Open
 an invalid date, a repeated key and a formula indicator. Choose a new output
 name on subsequent runs. Rowguard refuses to replace files.
 
+## Inspect a new export
+
+```sh
+python -m rowguard profile examples/profile.csv
+python -m rowguard profile examples/profile.csv -f html -o profile.html
+python -m rowguard profile examples/profile.csv -f json
+```
+
+The example has four records. Column 1 preserves the leading zeros in item
+codes as text. Columns 2–4 are each 75% filled. Column 4 contains one
+multiline note. Reports show column positions and aggregate statistics
+without listing source values. Run `check` separately to decide whether to
+import. See the [profile reference](docs/profile.md).
+
 ## Adapt a starter
 
 Browse [40 starter contracts](examples/starters/README.md) for stock,
