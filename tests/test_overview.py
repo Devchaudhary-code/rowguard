@@ -24,3 +24,9 @@ class Metrics(unittest.TestCase):
         self.assertEqual((item["shortest"], item["longest"]), (1, 3))
         self.assertIsNone(self.measure("")["longest"])
         self.assertIsNone(self.measure("")["shortest"])
+
+    def test_padding(self):
+        item = self.measure(" ", " a\x00\x00 ", "ok")
+        self.assertEqual(item["blank"], 1)
+        self.assertEqual(item["padding"], 2)
+        self.assertEqual(item["nul"], 1)
