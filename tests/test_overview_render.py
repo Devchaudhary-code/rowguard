@@ -3,7 +3,7 @@ import json
 import unittest
 
 from rowguard.overview import overview
-from rowguard.overview_render import as_json, summary
+from rowguard.overview_render import as_json, report, summary
 
 
 class Rendering(unittest.TestCase):
@@ -31,3 +31,8 @@ class Rendering(unittest.TestCase):
         text = summary(overview(io.StringIO('x\n" =test\x00\nx"\n')))
         for indicator in ("formula", "padding", "nul", "multiline"):
             self.assertIn(indicator + "=1", text)
+
+    def test_redaction(self):
+        for render in (report, summary, as_json):
+            with self.subTest(render=render.__name__):
+                self.assertNotIn("secret", render(self.data))
